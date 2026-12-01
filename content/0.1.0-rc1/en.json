@@ -89,6 +89,16 @@
           "tag": "new",
           "title": "Console in four languages with a dark theme",
           "body": "English, Spanish, Brazilian Portuguese and Italian, with the same look as the Partner Portal and the Firewall Controller."
+        },
+        {
+          "tag": "new",
+          "title": "Malware signature scanning (YARA)",
+          "body": "New and changed programs and scripts are checked against known malware families, with the same rule set as Nexwall Firewall (open-source rules with their licences and attribution kept). Monitor raises an alert; enforce also moves the file to quarantine. Rules arrive as a signed update. It finds known families only."
+        },
+        {
+          "tag": "new",
+          "title": "Blocking in enforce mode",
+          "body": "Application control and web protection can now refuse a program or a website, on Linux and Windows. Everything starts in monitor mode and the computer's health page says exactly what is enforced. Programs are blocked by name, and a browser that uses encrypted DNS can bypass the website filter."
         }
       ]
     },

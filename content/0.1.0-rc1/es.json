@@ -89,6 +89,16 @@
           "tag": "new",
           "title": "Consola en cuatro idiomas con tema oscuro",
           "body": "Inglés, español, portugués de Brasil e italiano, con el mismo aspecto del Partner Portal y del Firewall Controller."
+        },
+        {
+          "tag": "new",
+          "title": "Análisis de firmas de malware (YARA)",
+          "body": "Los programas y scripts nuevos o modificados se comparan con familias de malware conocidas, con el mismo conjunto de reglas de Nexwall Firewall (reglas de código abierto con sus licencias y atribución). En monitoreo genera una alerta; en bloqueo también mueve el archivo a cuarentena. Las reglas llegan como una actualización firmada. Solo detecta familias conocidas."
+        },
+        {
+          "tag": "new",
+          "title": "Bloqueo en modo de aplicación",
+          "body": "El control de aplicaciones y la protección web ahora pueden rechazar un programa o un sitio, en Linux y Windows. Todo comienza en monitoreo y la página de salud del equipo indica exactamente qué se aplica. Los programas se bloquean por nombre y un navegador con DNS cifrado puede evitar el filtro web."
         }
       ]
     },
