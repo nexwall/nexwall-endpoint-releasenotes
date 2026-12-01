@@ -1,5 +1,11 @@
 [
  {
+  "version": "0.1.0-rc1",
+  "date": "2026-12-01",
+  "status": "rc",
+  "downloads": []
+ },
+ {
   "version": "0.1.0-dev1",
   "date": "2026-11-24",
   "status": "preview",

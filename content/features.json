@@ -1,56 +1,59 @@
 {
  "en": {
   "title": "What Nexwall Endpoint includes",
-  "new_title": "In this preview",
-  "base_title": "Planned for the first release",
+  "new_title": "In this release candidate",
+  "base_title": "Planned next",
   "new": [
-   "Enrolment with a single-use token and a tenant-bound certificate",
-   "Mutual TLS ingest that rejects events of another tenant",
-   "OCSF 1.10.0 events for process, file, network and DNS activity",
-   "Windows sensor verified in the lab"
+   "Vulnerable software detection with a public advisory website",
+   "Protection policies for web, applications, USB and the host firewall, for groups and users",
+   "Alerts and response: isolate, stop a process, quarantine a file",
+   "One Controller per customer, opened from the Partner Portal",
+   "Console in English, Spanish, Portuguese and Italian"
   ],
   "base": [
-   "Detection and response on Windows, Linux and macOS",
-   "Isolation of an endpoint through Nexwall Firewall",
-   "Controller console with one tenant per customer",
-   "Signed policies and staged agent updates",
-   "Detection rules with their author and licence recorded"
+   "Advisories for Windows, macOS and RPM-based systems",
+   "A signed Windows installer",
+   "DNS-based web categories on Linux",
+   "Detection and response on macOS",
+   "Automatic blocking by application control"
   ]
  },
  "es": {
   "title": "Qué incluye Nexwall Endpoint",
-  "new_title": "En esta vista previa",
-  "base_title": "Previsto para la primera versión",
+  "new_title": "En este release candidate",
+  "base_title": "Previsto a continuación",
   "new": [
-   "Registro con token de un solo uso y certificado ligado al tenant",
-   "Ingesta por TLS mutuo que rechaza eventos de otro tenant",
-   "Eventos OCSF 1.10.0 de procesos, archivos, red y DNS",
-   "Sensor de Windows verificado en laboratorio"
+   "Detección de software vulnerable con sitio público de avisos",
+   "Políticas de protección para web, aplicaciones, USB y firewall del equipo, para grupos y usuarios",
+   "Alertas y respuesta: aislar, detener un proceso, poner un archivo en cuarentena",
+   "Un Controller por cliente, abierto desde el Partner Portal",
+   "Consola en inglés, español, portugués e italiano"
   ],
   "base": [
-   "Detección y respuesta en Windows, Linux y macOS",
-   "Aislamiento de un endpoint mediante Nexwall Firewall",
-   "Consola Controller con un tenant por cliente",
-   "Políticas firmadas y actualizaciones del agente por etapas",
-   "Reglas de detección con su autor y licencia registrados"
+   "Avisos para Windows, macOS y sistemas RPM",
+   "Un instalador de Windows firmado",
+   "Categorías web por DNS en Linux",
+   "Detección y respuesta en macOS",
+   "Bloqueo automático del control de aplicaciones"
   ]
  },
  "pt-BR": {
   "title": "O que o Nexwall Endpoint inclui",
-  "new_title": "Nesta prévia",
-  "base_title": "Previsto para a primeira versão",
+  "new_title": "Neste release candidate",
+  "base_title": "Previsto a seguir",
   "new": [
-   "Cadastro com token de uso único e certificado vinculado ao tenant",
-   "Ingestão por TLS mútuo que rejeita eventos de outro tenant",
-   "Eventos OCSF 1.10.0 de processos, arquivos, rede e DNS",
-   "Sensor do Windows verificado em laboratório"
+   "Detecção de software vulnerável com site público de avisos",
+   "Políticas de proteção para web, aplicativos, USB e firewall do equipamento, para grupos e usuários",
+   "Alertas e resposta: isolar, encerrar um processo, colocar um arquivo em quarentena",
+   "Um Controller por cliente, aberto a partir do Partner Portal",
+   "Console em inglês, espanhol, português e italiano"
   ],
   "base": [
-   "Detecção e resposta em Windows, Linux e macOS",
-   "Isolamento de um endpoint pelo Nexwall Firewall",
-   "Console Controller com um tenant por cliente",
-   "Políticas assinadas e atualizações do agente em etapas",
-   "Regras de detecção com autor e licença registrados"
+   "Avisos para Windows, macOS e sistemas RPM",
+   "Um instalador do Windows assinado",
+   "Categorias web por DNS no Linux",
+   "Detecção e resposta no macOS",
+   "Bloqueio automático do controle de aplicativos"
   ]
  }
 }

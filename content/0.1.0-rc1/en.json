@@ -1,0 +1,157 @@
+{
+  "title": "Nexwall Endpoint 0.1.0-rc1",
+  "summary": "First release candidate: vulnerable software detection with a public advisory website, protection policies, alerts and response, and a Controller per customer from the Partner Portal. For testing; not for production.",
+  "overview": "Nexwall Endpoint is the endpoint protection product of Nexwall, built to work together with Nexwall Firewall. This release candidate is the first build meant for testing by partners. Its most distinctive feature is the software inventory: every endpoint reports what is installed, and the Controller warns about versions with known vulnerabilities, with the version that fixes them. Read the known issues before you test; they say plainly what is not covered yet.",
+  "at_a_glance": [
+    {
+      "label": "Version",
+      "value": "0.1.0-rc1"
+    },
+    {
+      "label": "Status",
+      "value": "Release candidate, for testing"
+    },
+    {
+      "label": "Endpoint systems tested",
+      "value": "Windows 10 22H2 and Debian 12 in the lab"
+    },
+    {
+      "label": "Vulnerability coverage",
+      "value": "Debian 12 and 13, Ubuntu 20.04 to 25.10"
+    },
+    {
+      "label": "Event model",
+      "value": "OCSF 1.10.0"
+    },
+    {
+      "label": "Console languages",
+      "value": "English, Spanish, Portuguese, Italian"
+    }
+  ],
+  "sections": [
+    {
+      "id": "whats-new",
+      "title": "What is new",
+      "intro": "Everything below is new since the development preview.",
+      "items": [
+        {
+          "tag": "new",
+          "title": "Vulnerable software detection, with a public advisory website",
+          "body": "Every endpoint reports the software installed on it. The agent compares that inventory with a signed list of known vulnerabilities and reports each match with the version that fixes it. The Controller turns serious matches into alerts, on the dashboard and by e-mail, and resolves them when the software is updated.",
+          "bullets": [
+            "The list is built every six hours from the Debian Security Tracker, Ubuntu Security Notices, the CISA catalogue of exploited vulnerabilities and the FIRST exploit prediction score, and is signed by Nexwall.",
+            "A vulnerability that attackers are using now is rated critical; a high exploit prediction score raises the rating to high.",
+            "The list reaches the devices through the signed update channel, with no action by the administrator.",
+            "Public website for partners and customers: https://endpoint.nexwall.com.br/advisory/ (search by CVE, package or release)."
+          ]
+        },
+        {
+          "tag": "new",
+          "title": "Vulnerabilities page and dashboard component",
+          "body": "The console shows how many endpoints are affected and how many software items need an update or a fix, the most serious advisories, and the software to update on each endpoint. One switch turns the check on for the whole tenant."
+        },
+        {
+          "tag": "new",
+          "title": "Protection policies with targets",
+          "body": "Policies cover web protection by category, application control, USB devices and the host firewall. A policy applies to all computers, to groups or to users, chosen from searchable lists. Policies are signed; an agent refuses an unsigned or altered policy."
+        },
+        {
+          "tag": "new",
+          "title": "Directory sync for users and groups",
+          "body": "Users and groups come from your directory, so policies can target people instead of computers."
+        },
+        {
+          "tag": "new",
+          "title": "Alerts and response",
+          "body": "Detections become alerts with the evidence that triggered them. An administrator can isolate an endpoint, stop a process or quarantine a file; a second approver can be required, and every action is written to the audit trail."
+        },
+        {
+          "tag": "new",
+          "title": "Notification routes",
+          "body": "Settings lets an administrator create and remove e-mail and webhook routes with a minimum severity, and shows the recent deliveries. A webhook secret is shown once. E-mail delivery needs a mail relay configured by the operator."
+        },
+        {
+          "tag": "new",
+          "title": "Installers in the console",
+          "body": "The Installers page lists the Linux packages (.deb and .rpm) of this release with their SHA-256 and offers them for download, next to the page that creates enrolment tokens."
+        },
+        {
+          "tag": "new",
+          "title": "One Endpoint Controller per customer, from the Partner Portal",
+          "body": "A partner opens the Endpoints page of the portal and signs in to the customer’s own Controller without a second password. Each customer has separate data, and a shared search service keeps customers apart."
+        },
+        {
+          "tag": "new",
+          "title": "Reports, compliance and a verifiable audit trail",
+          "body": "Compliance and fleet reports, and an audit trail whose chain of checkpoints can be verified from outside the Controller."
+        },
+        {
+          "tag": "new",
+          "title": "Console in four languages with a dark theme",
+          "body": "English, Spanish, Brazilian Portuguese and Italian, with the same look as the Partner Portal and the Firewall Controller."
+        }
+      ]
+    },
+    {
+      "id": "improvements",
+      "title": "Improvements and changes",
+      "intro": "",
+      "items": [
+        {
+          "tag": "improved",
+          "title": "Staged agent updates",
+          "body": "Agent and advisory-list updates are signed, released in rings (canary, early, general) and can be halted; an update that fails its health check is rolled back."
+        }
+      ]
+    }
+  ],
+  "components": {
+    "intro": "Versions of the parts that make up this release candidate.",
+    "rows": [
+      {
+        "name": "Agent (nx-agent)",
+        "version": "0.1.0-rc1",
+        "note": "Windows and Linux; software inventory and advisory matching"
+      },
+      {
+        "name": "Controller (nx-controller)",
+        "version": "0.1.0-rc1",
+        "note": "Console, ingest, alerts, vulnerabilities and update channel"
+      },
+      {
+        "name": "Advisory feed (nx-advisory-feed)",
+        "version": "0.1.0-rc1",
+        "note": "Signed list of known vulnerabilities, rebuilt every six hours"
+      }
+    ]
+  },
+  "timeline": {
+    "intro": "Development history of this release candidate.",
+    "entries": [
+      {
+        "date": "2026-11-25",
+        "title": "Alerts and response",
+        "text": "Alerts with evidence, isolation, process stop and quarantine with approvals."
+      },
+      {
+        "date": "2026-11-26",
+        "title": "Console and policies",
+        "text": "Policies with targets, directory sync, signed policy enforcement, Windows service and installer in the lab."
+      },
+      {
+        "date": "2026-12-01",
+        "title": "Vulnerability service",
+        "text": "Advisory feed from four public sources, Controller alerts, dashboard component, public website, installers in the console."
+      }
+    ]
+  },
+  "requirements": [
+    "Windows 10 x64 or a Debian-based or RPM-based Linux x86-64 computer for the agent.",
+    "A Controller: hosted by your partner, or one server running the install guide.",
+    "Computers reach the Controller on TCP 9443 (hosted) or 8443 (own server)."
+  ],
+  "upgrade": [
+    "There is no upgrade from the development preview: enrol the computers again."
+  ],
+  "open_source": "The list of open-source components, versions and licences and the software bill of materials are published with the release. Every build runs a licence check."
+}

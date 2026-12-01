@@ -82,6 +82,116 @@
     "es": "Use solo los sistemas probados.",
     "pt-BR": "Use apenas os sistemas testados."
    }
+  },
+  {
+   "id": "NXE-2010",
+   "type": "known",
+   "introduced": "0.1.0-rc1",
+   "fixed": null,
+   "area": "platform",
+   "title": {
+    "en": "Vulnerability coverage is Debian and Ubuntu only",
+    "es": "La cobertura de vulnerabilidades es solo Debian y Ubuntu",
+    "pt-BR": "A cobertura de vulnerabilidades é só Debian e Ubuntu"
+   },
+   "body": {
+    "en": "Advisories exist for Debian 12 and 13 and Ubuntu 20.04, 22.04, 24.04 and 25.10. Software on Windows, macOS, RPM-based distributions and Alpine is inventoried but has no advisories yet; the console shows these as not covered, never as safe. Fixes that need Ubuntu Pro are not offered.",
+    "es": "Hay avisos para Debian 12 y 13 y Ubuntu 20.04, 22.04, 24.04 y 25.10. El software de Windows, macOS, distribuciones RPM y Alpine se inventaría pero aún no tiene avisos; la consola lo muestra como no cubierto, nunca como seguro. No se ofrecen correcciones que requieren Ubuntu Pro.",
+    "pt-BR": "Há avisos para Debian 12 e 13 e Ubuntu 20.04, 22.04, 24.04 e 25.10. O software de Windows, macOS, distribuições RPM e Alpine é inventariado mas ainda não tem avisos; o console mostra como não coberto, nunca como seguro. Correções que exigem Ubuntu Pro não são oferecidas."
+   },
+   "workaround": {
+    "en": "Check the public advisory website for the exact coverage.",
+    "es": "Consulte el sitio público de avisos para ver la cobertura exacta.",
+    "pt-BR": "Consulte o site público de avisos para ver a cobertura exata."
+   }
+  },
+  {
+   "id": "NXE-2011",
+   "type": "known",
+   "introduced": "0.1.0-rc1",
+   "fixed": null,
+   "area": "platform",
+   "title": {
+    "en": "The Windows installer is not signed",
+    "es": "El instalador de Windows no está firmado",
+    "pt-BR": "O instalador do Windows não é assinado"
+   },
+   "body": {
+    "en": "The Windows installer and executables carry no code-signing certificate yet, so Windows shows an unknown-publisher warning. The Installers page offers the Windows installer only when the Controller carries it.",
+    "es": "El instalador y los ejecutables de Windows aún no tienen certificado de firma de código, por lo que Windows muestra una advertencia de editor desconocido. La página Instaladores ofrece el instalador de Windows solo cuando el Controller lo incluye.",
+    "pt-BR": "O instalador e os executáveis do Windows ainda não têm certificado de assinatura de código, então o Windows mostra um aviso de editor desconhecido. A página Instaladores só oferece o instalador do Windows quando o Controller o inclui."
+   },
+   "workaround": {
+    "en": "Verify the SHA-256 shown in the console before installing.",
+    "es": "Verifique el SHA-256 mostrado en la consola antes de instalar.",
+    "pt-BR": "Confira o SHA-256 mostrado no console antes de instalar."
+   }
+  },
+  {
+   "id": "NXE-2012",
+   "type": "known",
+   "introduced": "0.1.0-rc1",
+   "fixed": null,
+   "area": "platform",
+   "title": {
+    "en": "Web category blocking needs DNS events, available on Windows only",
+    "es": "El bloqueo por categoría web requiere eventos DNS, disponibles solo en Windows",
+    "pt-BR": "O bloqueio por categoria web exige eventos DNS, disponíveis só no Windows"
+   },
+   "body": {
+    "en": "On Linux the agent blocks by address but has no DNS event source, so category rules are not enforced there. The agent reports this instead of claiming protection.",
+    "es": "En Linux el agente bloquea por dirección pero no tiene fuente de eventos DNS, por lo que las reglas por categoría no se aplican allí. El agente lo informa en lugar de afirmar que protege.",
+    "pt-BR": "No Linux o agente bloqueia por endereço mas não tem fonte de eventos DNS, então as regras por categoria não são aplicadas ali. O agente informa isso em vez de afirmar que protege."
+   },
+   "workaround": {
+    "en": "Use address-based rules on Linux computers.",
+    "es": "Use reglas por dirección en equipos Linux.",
+    "pt-BR": "Use regras por endereço nos computadores Linux."
+   }
+  },
+  {
+   "id": "NXE-2013",
+   "type": "known",
+   "introduced": "0.1.0-rc1",
+   "fixed": null,
+   "area": "platform",
+   "title": {
+    "en": "Application control only detects",
+    "es": "El control de aplicaciones solo detecta",
+    "pt-BR": "O controle de aplicativos apenas detecta"
+   },
+   "body": {
+    "en": "A listed application that starts is reported as an alert; it is not stopped automatically.",
+    "es": "Una aplicación listada que se inicia se informa como alerta; no se detiene automáticamente.",
+    "pt-BR": "Um aplicativo listado que inicia é informado como alerta; não é encerrado automaticamente."
+   },
+   "workaround": {
+    "en": "Use the response action to stop the process.",
+    "es": "Use la acción de respuesta para detener el proceso.",
+    "pt-BR": "Use a ação de resposta para encerrar o processo."
+   }
+  },
+  {
+   "id": "NXE-2014",
+   "type": "known",
+   "introduced": "0.1.0-rc1",
+   "fixed": null,
+   "area": "platform",
+   "title": {
+    "en": "E-mail alerts need a mail relay",
+    "es": "Las alertas por e-mail requieren un relay de correo",
+    "pt-BR": "Alertas por e-mail exigem um relay de e-mail"
+   },
+   "body": {
+    "en": "Notification routes are created in the console, but e-mail is delivered only when the operator has configured a mail relay. Webhook routes work without it.",
+    "es": "Las rutas de notificación se crean en la consola, pero el e-mail solo se entrega cuando el operador configuró un relay de correo. Las rutas webhook funcionan sin él.",
+    "pt-BR": "As rotas de notificação são criadas no console, mas o e-mail só é entregue quando o operador configurou um relay de e-mail. As rotas webhook funcionam sem ele."
+   },
+   "workaround": {
+    "en": "Use a webhook route until the relay is configured.",
+    "es": "Use una ruta webhook hasta configurar el relay.",
+    "pt-BR": "Use uma rota webhook até o relay ser configurado."
+   }
   }
  ]
 }

@@ -1,0 +1,157 @@
+{
+  "title": "Nexwall Endpoint 0.1.0-rc1",
+  "summary": "Primer release candidate: detección de software vulnerable con sitio público de avisos, políticas de protección, alertas y respuesta, y un Controller por cliente desde el Partner Portal. Para pruebas; no para producción.",
+  "overview": "Nexwall Endpoint es el producto de protección de endpoints de Nexwall, creado para trabajar junto con Nexwall Firewall. Este release candidate es la primera versión pensada para pruebas de partners. Su característica más distintiva es el inventario de software: cada endpoint informa lo instalado y el Controller avisa sobre versiones con vulnerabilidades conocidas, con la versión que las corrige. Lea los problemas conocidos antes de probar; dicen con claridad lo que aún no está cubierto.",
+  "at_a_glance": [
+    {
+      "label": "Versión",
+      "value": "0.1.0-rc1"
+    },
+    {
+      "label": "Estado",
+      "value": "Release candidate, para pruebas"
+    },
+    {
+      "label": "Sistemas probados",
+      "value": "Windows 10 22H2 y Debian 12 en el laboratorio"
+    },
+    {
+      "label": "Cobertura de vulnerabilidades",
+      "value": "Debian 12 y 13, Ubuntu 20.04 a 25.10"
+    },
+    {
+      "label": "Modelo de eventos",
+      "value": "OCSF 1.10.0"
+    },
+    {
+      "label": "Idiomas de la consola",
+      "value": "Inglés, español, portugués, italiano"
+    }
+  ],
+  "sections": [
+    {
+      "id": "whats-new",
+      "title": "Novedades",
+      "intro": "Todo lo siguiente es nuevo respecto a la vista previa de desarrollo.",
+      "items": [
+        {
+          "tag": "new",
+          "title": "Detección de software vulnerable, con sitio público de avisos",
+          "body": "Cada endpoint informa el software instalado. El agente compara ese inventario con una lista firmada de vulnerabilidades conocidas e informa cada coincidencia con la versión que la corrige. El Controller convierte las coincidencias graves en alertas, en el panel y por e-mail, y las resuelve cuando el software se actualiza.",
+          "bullets": [
+            "La lista se genera cada seis horas a partir del Debian Security Tracker, los Ubuntu Security Notices, el catálogo de vulnerabilidades explotadas de CISA y la puntuación de predicción de explotación de FIRST, y la firma Nexwall.",
+            "Una vulnerabilidad que los atacantes usan ahora se califica como crítica; una puntuación alta de predicción la eleva a alta.",
+            "La lista llega a los equipos por el canal de actualización firmado, sin acción del administrador.",
+            "Sitio público para partners y clientes: https://endpoint.nexwall.com.br/advisory/ (búsqueda por CVE, paquete o versión)."
+          ]
+        },
+        {
+          "tag": "new",
+          "title": "Página de vulnerabilidades y componente del panel",
+          "body": "La consola muestra cuántos endpoints están afectados y cuántos programas necesitan una actualización o corrección, los avisos más graves y el software a actualizar en cada endpoint. Un interruptor activa la verificación para todo el tenant."
+        },
+        {
+          "tag": "new",
+          "title": "Políticas de protección con destinos",
+          "body": "Las políticas cubren protección web por categoría, control de aplicaciones, dispositivos USB y firewall del equipo. Una política se aplica a todos los equipos, a grupos o a usuarios, elegidos en listas con búsqueda. Las políticas van firmadas; el agente rechaza una política sin firma o alterada."
+        },
+        {
+          "tag": "new",
+          "title": "Sincronización de usuarios y grupos",
+          "body": "Los usuarios y grupos vienen de su directorio, de modo que las políticas pueden dirigirse a personas y no a equipos."
+        },
+        {
+          "tag": "new",
+          "title": "Alertas y respuesta",
+          "body": "Las detecciones se convierten en alertas con la evidencia que las originó. Un administrador puede aislar un endpoint, detener un proceso o poner un archivo en cuarentena; se puede exigir un segundo aprobador y cada acción queda en el registro de auditoría."
+        },
+        {
+          "tag": "new",
+          "title": "Rutas de notificación",
+          "body": "En Configuración el administrador crea y elimina rutas de e-mail y webhook con una severidad mínima, y ve las entregas recientes. El secreto de un webhook se muestra una sola vez. El envío de e-mail requiere un relay de correo configurado por el operador."
+        },
+        {
+          "tag": "new",
+          "title": "Instaladores en la consola",
+          "body": "La página Instaladores lista los paquetes Linux (.deb y .rpm) de esta versión con su SHA-256 y los ofrece para descarga, junto a la página que crea los tokens de registro."
+        },
+        {
+          "tag": "new",
+          "title": "Un Endpoint Controller por cliente, desde el Partner Portal",
+          "body": "El partner abre la página Endpoints del portal e ingresa al Controller propio del cliente sin una segunda contraseña. Cada cliente tiene datos separados y un servicio de búsqueda compartido mantiene a los clientes aislados."
+        },
+        {
+          "tag": "new",
+          "title": "Informes, cumplimiento y auditoría verificable",
+          "body": "Informes de cumplimiento y de la flota, y un registro de auditoría cuya cadena de puntos de control puede verificarse desde fuera del Controller."
+        },
+        {
+          "tag": "new",
+          "title": "Consola en cuatro idiomas con tema oscuro",
+          "body": "Inglés, español, portugués de Brasil e italiano, con el mismo aspecto del Partner Portal y del Firewall Controller."
+        }
+      ]
+    },
+    {
+      "id": "improvements",
+      "title": "Mejoras y cambios",
+      "intro": "",
+      "items": [
+        {
+          "tag": "improved",
+          "title": "Actualizaciones del agente por etapas",
+          "body": "Las actualizaciones del agente y de la lista de avisos van firmadas, se liberan por anillos (canary, early, general) y pueden detenerse; una actualización que falla su verificación se revierte."
+        }
+      ]
+    }
+  ],
+  "components": {
+    "intro": "Versiones de las partes que componen este release candidate.",
+    "rows": [
+      {
+        "name": "Agent (nx-agent)",
+        "version": "0.1.0-rc1",
+        "note": "Windows y Linux; inventario de software y correlación de avisos"
+      },
+      {
+        "name": "Controller (nx-controller)",
+        "version": "0.1.0-rc1",
+        "note": "Consola, ingesta, alertas, vulnerabilidades y canal de actualización"
+      },
+      {
+        "name": "Advisory feed (nx-advisory-feed)",
+        "version": "0.1.0-rc1",
+        "note": "Lista firmada de vulnerabilidades conocidas, regenerada cada seis horas"
+      }
+    ]
+  },
+  "timeline": {
+    "intro": "Historia de desarrollo de este release candidate.",
+    "entries": [
+      {
+        "date": "2026-11-25",
+        "title": "Alertas y respuesta",
+        "text": "Alertas con evidencia, aislamiento, detención de procesos y cuarentena con aprobaciones."
+      },
+      {
+        "date": "2026-11-26",
+        "title": "Consola y políticas",
+        "text": "Políticas con destinos, sincronización de directorio, aplicación de políticas firmadas, servicio e instalador de Windows en el laboratorio."
+      },
+      {
+        "date": "2026-12-01",
+        "title": "Servicio de vulnerabilidades",
+        "text": "Lista de avisos de cuatro fuentes públicas, alertas del Controller, componente del panel, sitio público e instaladores en la consola."
+      }
+    ]
+  },
+  "requirements": [
+    "Windows 10 x64 o un equipo Linux x86-64 basado en Debian o en RPM para el agente.",
+    "Un Controller: alojado por su partner, o un servidor con la guía de instalación.",
+    "Los equipos alcanzan el Controller por TCP 9443 (alojado) u 8443 (servidor propio)."
+  ],
+  "upgrade": [
+    "No hay actualización desde la vista previa de desarrollo: registre los equipos de nuevo."
+  ],
+  "open_source": "La lista de componentes de código abierto, versiones y licencias y el software bill of materials se publican con la versión. Cada compilación ejecuta una verificación de licencias."
+}
