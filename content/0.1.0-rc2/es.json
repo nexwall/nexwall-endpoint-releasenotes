@@ -1,0 +1,141 @@
+{
+  "title": "Nexwall Endpoint 0.1.0-rc2",
+  "summary": "Segunda versión candidata: respuesta automática (primero en simulación), el asistente opcional Response Desk, correo en cada paso de respuesta, sincronización de directorio dentro del Controller y documentación en tres idiomas. Para pruebas; no para producción.",
+  "overview": "La segunda versión candidata añade las funciones de respuesta que faltaban en rc1. Todo viene apagado de forma predeterminada y empieza en un modo seguro: la respuesta automática comienza en simulación y el asistente solo recomienda hasta que usted le permita actuar. El producto sigue detectando y conteniendo; no sustituye a un antivirus. Lea los problemas conocidos antes de probar.",
+  "at_a_glance": [
+    {
+      "label": "Versión",
+      "value": "0.1.0-rc2"
+    },
+    {
+      "label": "Estado",
+      "value": "Versión candidata, para pruebas"
+    },
+    {
+      "label": "Sistemas probados",
+      "value": "Windows 10 22H2 y Debian 12 en el laboratorio"
+    },
+    {
+      "label": "Cobertura de vulnerabilidades",
+      "value": "Debian 12 y 13, Ubuntu 20.04 a 25.10"
+    },
+    {
+      "label": "Modelo de eventos",
+      "value": "OCSF 1.10.0"
+    },
+    {
+      "label": "Idiomas de la consola",
+      "value": "Inglés, español, portugués, italiano"
+    }
+  ],
+  "sections": [
+    {
+      "id": "whats-new",
+      "title": "Novedades",
+      "intro": "Todo lo siguiente es nuevo desde 0.1.0-rc1.",
+      "items": [
+        {
+          "tag": "new",
+          "title": "Instaladores en la consola",
+          "body": "La página Instaladores lista los paquetes Linux (.deb y .rpm) de esta versión con su SHA-256 y los ofrece para descarga, junto a la página que crea los tokens de registro."
+        },
+        {
+          "tag": "new",
+          "title": "Respuesta automática",
+          "body": "El Controller puede aislar un equipo por sí mismo cuando se activan varias detecciones distintas en él. Está apagada de forma predeterminada: la simulación registra lo que se habría aislado y no cambia nada, y aplicar aísla dentro de los límites que defina (gravedad mínima, detecciones distintas necesarias, aislamientos por hora y por equipo, equipos que nunca se aíslan). Cada aislamiento termina solo al vencer su límite de tiempo. Los hallazgos de software vulnerable nunca cuentan."
+        },
+        {
+          "tag": "new",
+          "title": "Asistente Response Desk (opcional)",
+          "body": "Un servicio asistente operado por Nexwall puede recomendar o solicitar un aislamiento o una liberación. En modo recomendar lo aprueba una persona en la consola; en modo actuar las solicitudes dentro de sus límites se aprueban solas. Recibe solo detecciones (regla, gravedad, título, técnicas y acciones de respuesta recientes), nunca archivos, comandos, usuarios ni eventos. Está apagado de forma predeterminada y cada solicitud queda auditada."
+        },
+        {
+          "tag": "new",
+          "title": "Correo en cada paso de respuesta",
+          "body": "Las acciones de respuesta solicitadas, aprobadas, rechazadas, canceladas, completadas y fallidas se envían a sus rutas de notificación, con la acción, el estado y quién la solicitó. El motivo y el resultado permanecen en la consola. El relé de correo se define con los valores del chart mail.host, mail.port, mail.from, mail.plaintextPrivate y mail.implicitTLS."
+        },
+        {
+          "tag": "new",
+          "title": "Sincronización de directorio integrada en el Controller",
+          "body": "Conecte Active Directory (LDAPS) o Microsoft Entra ID desde la página Directorio, pruébelo y sincronice de forma programada. El conector nx-dirsync sigue disponible para redes a las que el Controller no llega."
+        }
+      ]
+    },
+    {
+      "id": "improvements",
+      "title": "Mejoras y cambios",
+      "intro": "",
+      "items": [
+        {
+          "tag": "improved",
+          "title": "La sincronización de directorio compara todos los tokens de registro",
+          "body": "La sincronización integrada solo comparaba los 200 tokens de registro más recientes, por lo que los equipos más antiguos perdían la segmentación por directorio. Ahora compara todos."
+        },
+        {
+          "tag": "improved",
+          "title": "Documentación y soporte en tres idiomas",
+          "body": "El sitio de documentación, las notas de versión y el área Endpoint del sitio de soporte están disponibles en inglés, español y portugués de Brasil."
+        }
+      ]
+    }
+  ],
+  "components": {
+    "intro": "Versiones de las partes que componen este release candidate.",
+    "rows": [
+      {
+        "name": "Agent (nx-agent)",
+        "version": "0.1.0-rc1",
+        "note": "Windows y Linux; inventario de software y correlación de avisos"
+      },
+      {
+        "name": "Controller (nx-controller)",
+        "version": "0.1.0-rc1",
+        "note": "Consola, ingesta, alertas, vulnerabilidades y canal de actualización"
+      },
+      {
+        "name": "Advisory feed (nx-advisory-feed)",
+        "version": "0.1.0-rc1",
+        "note": "Lista firmada de vulnerabilidades conocidas, regenerada cada seis horas"
+      }
+    ]
+  },
+  "timeline": {
+    "intro": "Historia de desarrollo de este release candidate.",
+    "entries": [
+      {
+        "date": "2026-11-25",
+        "title": "Alertas y respuesta",
+        "text": "Alertas con evidencia, aislamiento, detención de procesos y cuarentena con aprobaciones."
+      },
+      {
+        "date": "2026-11-26",
+        "title": "Consola y políticas",
+        "text": "Políticas con destinos, sincronización de directorio, aplicación de políticas firmadas, servicio e instalador de Windows en el laboratorio."
+      },
+      {
+        "date": "2026-12-01",
+        "title": "Servicio de vulnerabilidades",
+        "text": "Lista de avisos de cuatro fuentes públicas, alertas del Controller, componente del panel, sitio público e instaladores en la consola."
+      },
+      {
+        "date": "2026-12-02",
+        "title": "Respuesta automática y Response Desk",
+        "text": "Respuesta automática en simulación y aplicar, y el asistente opcional que recomienda o solicita un aislamiento."
+      },
+      {
+        "date": "2026-12-03",
+        "title": "Correo, directorio e idiomas",
+        "text": "Correo en cada paso de respuesta, sincronización de directorio dentro del Controller y documentación en tres idiomas."
+      }
+    ]
+  },
+  "requirements": [
+    "Windows 10 x64 o un equipo Linux x86-64 basado en Debian o en RPM para el agente.",
+    "Un Controller: alojado por su partner, o un servidor con la guía de instalación.",
+    "Los equipos alcanzan el Controller por TCP 9443 (alojado) u 8443 (servidor propio)."
+  ],
+  "upgrade": [
+    "No hay actualización desde la vista previa de desarrollo: registre los equipos de nuevo."
+  ],
+  "open_source": "La lista de componentes de código abierto, versiones y licencias y el software bill of materials se publican con la versión. Cada compilación ejecuta una verificación de licencias."
+}

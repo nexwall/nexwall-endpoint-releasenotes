@@ -1,0 +1,141 @@
+{
+  "title": "Nexwall Endpoint 0.1.0-rc2",
+  "summary": "Second release candidate: automatic response (dry run first), the optional Response Desk assistant, e-mail for every response step, directory sync inside the Controller, and documentation in three languages. For testing; not for production.",
+  "overview": "The second release candidate adds the response features that were missing from rc1. Everything is off by default and starts in a safe mode: automatic response begins in dry run, and the assistant only recommends until you let it act. The product still detects and contains; it is not an antivirus replacement. Read the known issues before you test.",
+  "at_a_glance": [
+    {
+      "label": "Version",
+      "value": "0.1.0-rc2"
+    },
+    {
+      "label": "Status",
+      "value": "Release candidate, for testing"
+    },
+    {
+      "label": "Endpoint systems tested",
+      "value": "Windows 10 22H2 and Debian 12 in the lab"
+    },
+    {
+      "label": "Vulnerability coverage",
+      "value": "Debian 12 and 13, Ubuntu 20.04 to 25.10"
+    },
+    {
+      "label": "Event model",
+      "value": "OCSF 1.10.0"
+    },
+    {
+      "label": "Console languages",
+      "value": "English, Spanish, Portuguese, Italian"
+    }
+  ],
+  "sections": [
+    {
+      "id": "whats-new",
+      "title": "What is new",
+      "intro": "Everything below is new since 0.1.0-rc1.",
+      "items": [
+        {
+          "tag": "new",
+          "title": "Installers in the console",
+          "body": "The Installers page lists the Linux packages (.deb and .rpm) of this release with their SHA-256 and offers them for download, next to the page that creates enrolment tokens."
+        },
+        {
+          "tag": "new",
+          "title": "Automatic response",
+          "body": "The Controller can isolate a computer by itself when several different detections fire on it. It is off by default: dry run records what would have been isolated and changes nothing, and enforce isolates within the limits you set (minimum severity, different detections needed, isolations per hour and per computer, computers never isolated). Every isolation ends by itself after its time limit. Vulnerable software findings never count."
+        },
+        {
+          "tag": "new",
+          "title": "Response Desk assistant (optional)",
+          "body": "An assistant service operated by Nexwall can recommend or request an isolation or a release. In recommend mode a person approves it in the console; in act mode requests inside your limits are approved by themselves. It receives detections only (rule, severity, title, techniques and recent response actions), never files, commands, users or events. It is off by default and every request is audited."
+        },
+        {
+          "tag": "new",
+          "title": "E-mail for every response step",
+          "body": "Requested, approved, rejected, cancelled, succeeded and failed response actions are sent to your notification routes, with the action, the state and who requested it. The reason and the result stay in the console. The mail relay is set with the chart values mail.host, mail.port, mail.from, mail.plaintextPrivate and mail.implicitTLS."
+        },
+        {
+          "tag": "new",
+          "title": "Directory sync built into the Controller",
+          "body": "Connect Active Directory (LDAPS) or Microsoft Entra ID from the Directory page, test it and sync on a schedule. The nx-dirsync connector remains for networks the Controller cannot reach."
+        }
+      ]
+    },
+    {
+      "id": "improvements",
+      "title": "Improvements and changes",
+      "intro": "",
+      "items": [
+        {
+          "tag": "improved",
+          "title": "Directory sync matches every enrolment token",
+          "body": "The built-in directory sync used to match only the 200 newest enrolment tokens, so older computers lost their directory targeting. It now matches all of them."
+        },
+        {
+          "tag": "improved",
+          "title": "Documentation and support in three languages",
+          "body": "The documentation site, the release notes and the Endpoint area of the support site are available in English, Spanish and Brazilian Portuguese."
+        }
+      ]
+    }
+  ],
+  "components": {
+    "intro": "Versions of the parts that make up this release candidate.",
+    "rows": [
+      {
+        "name": "Agent (nx-agent)",
+        "version": "0.1.0-rc1",
+        "note": "Windows and Linux; software inventory and advisory matching"
+      },
+      {
+        "name": "Controller (nx-controller)",
+        "version": "0.1.0-rc1",
+        "note": "Console, ingest, alerts, vulnerabilities and update channel"
+      },
+      {
+        "name": "Advisory feed (nx-advisory-feed)",
+        "version": "0.1.0-rc1",
+        "note": "Signed list of known vulnerabilities, rebuilt every six hours"
+      }
+    ]
+  },
+  "timeline": {
+    "intro": "Development history of this release candidate.",
+    "entries": [
+      {
+        "date": "2026-11-25",
+        "title": "Alerts and response",
+        "text": "Alerts with evidence, isolation, process stop and quarantine with approvals."
+      },
+      {
+        "date": "2026-11-26",
+        "title": "Console and policies",
+        "text": "Policies with targets, directory sync, signed policy enforcement, Windows service and installer in the lab."
+      },
+      {
+        "date": "2026-12-01",
+        "title": "Vulnerability service",
+        "text": "Advisory feed from four public sources, Controller alerts, dashboard component, public website, installers in the console."
+      },
+      {
+        "date": "2026-12-02",
+        "title": "Automatic response and Response Desk",
+        "text": "Automatic response in dry run and enforce, and the optional assistant that recommends or requests an isolation."
+      },
+      {
+        "date": "2026-12-03",
+        "title": "E-mail, directory and languages",
+        "text": "E-mail for every response step, directory sync inside the Controller, and documentation in three languages."
+      }
+    ]
+  },
+  "requirements": [
+    "Windows 10 x64 or a Debian-based or RPM-based Linux x86-64 computer for the agent.",
+    "A Controller: hosted by your partner, or one server running the install guide.",
+    "Computers reach the Controller on TCP 9443 (hosted) or 8443 (own server)."
+  ],
+  "upgrade": [
+    "There is no upgrade from the development preview: enrol the computers again."
+  ],
+  "open_source": "The list of open-source components, versions and licences and the software bill of materials are published with the release. Every build runs a licence check."
+}

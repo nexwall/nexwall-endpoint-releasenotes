@@ -1,0 +1,141 @@
+{
+  "title": "Nexwall Endpoint 0.1.0-rc2",
+  "summary": "Segunda versão candidata: resposta automática (primeiro em simulação), o assistente opcional Response Desk, e-mail em cada passo da resposta, sincronização de diretório dentro do Controller e documentação em três idiomas. Para testes; não para produção.",
+  "overview": "A segunda versão candidata traz os recursos de resposta que faltavam no rc1. Tudo vem desligado por padrão e começa em um modo seguro: a resposta automática começa em simulação e o assistente apenas recomenda até você permitir que ele aja. O produto continua detectando e contendo; não substitui um antivírus. Leia os problemas conhecidos antes de testar.",
+  "at_a_glance": [
+    {
+      "label": "Versão",
+      "value": "0.1.0-rc2"
+    },
+    {
+      "label": "Status",
+      "value": "Versão candidata, para testes"
+    },
+    {
+      "label": "Sistemas testados",
+      "value": "Windows 10 22H2 e Debian 12 no laboratório"
+    },
+    {
+      "label": "Cobertura de vulnerabilidades",
+      "value": "Debian 12 e 13, Ubuntu 20.04 a 25.10"
+    },
+    {
+      "label": "Modelo de eventos",
+      "value": "OCSF 1.10.0"
+    },
+    {
+      "label": "Idiomas do console",
+      "value": "Inglês, espanhol, português, italiano"
+    }
+  ],
+  "sections": [
+    {
+      "id": "whats-new",
+      "title": "Novidades",
+      "intro": "Tudo abaixo é novo desde a 0.1.0-rc1.",
+      "items": [
+        {
+          "tag": "new",
+          "title": "Instaladores no console",
+          "body": "A página Instaladores lista os pacotes Linux (.deb e .rpm) desta versão com o SHA-256 e os oferece para download, ao lado da página que cria os tokens de cadastro."
+        },
+        {
+          "tag": "new",
+          "title": "Resposta automática",
+          "body": "O Controller pode isolar um equipamento sozinho quando várias detecções diferentes disparam nele. Vem desligada: a simulação registra o que teria sido isolado e não altera nada, e aplicar isola dentro dos limites definidos (gravidade mínima, detecções diferentes necessárias, isolamentos por hora e por equipamento, equipamentos que nunca são isolados). Cada isolamento termina sozinho no limite de tempo. Achados de software vulnerável nunca contam."
+        },
+        {
+          "tag": "new",
+          "title": "Assistente Response Desk (opcional)",
+          "body": "Um serviço assistente operado pela Nexwall pode recomendar ou solicitar um isolamento ou uma liberação. No modo recomendar uma pessoa aprova no console; no modo agir as solicitações dentro dos seus limites são aprovadas sozinhas. Ele recebe apenas detecções (regra, gravidade, título, técnicas e ações de resposta recentes), nunca arquivos, comandos, usuários ou eventos. Vem desligado e cada solicitação é auditada."
+        },
+        {
+          "tag": "new",
+          "title": "E-mail em cada passo da resposta",
+          "body": "As ações de resposta solicitadas, aprovadas, rejeitadas, canceladas, concluídas e com falha são enviadas às suas rotas de notificação, com a ação, o estado e quem a solicitou. O motivo e o resultado ficam no console. O relay de e-mail é definido com os valores do chart mail.host, mail.port, mail.from, mail.plaintextPrivate e mail.implicitTLS."
+        },
+        {
+          "tag": "new",
+          "title": "Sincronização de diretório embutida no Controller",
+          "body": "Conecte o Active Directory (LDAPS) ou o Microsoft Entra ID pela página Diretório, teste e sincronize de forma agendada. O conector nx-dirsync continua disponível para redes que o Controller não alcança."
+        }
+      ]
+    },
+    {
+      "id": "improvements",
+      "title": "Melhorias e mudanças",
+      "intro": "",
+      "items": [
+        {
+          "tag": "improved",
+          "title": "A sincronização de diretório compara todos os tokens de cadastro",
+          "body": "A sincronização embutida comparava apenas os 200 tokens de cadastro mais recentes, então equipamentos mais antigos perdiam a segmentação por diretório. Agora compara todos."
+        },
+        {
+          "tag": "improved",
+          "title": "Documentação e suporte em três idiomas",
+          "body": "O site de documentação, as notas de versão e a área Endpoint do site de suporte estão disponíveis em inglês, espanhol e português do Brasil."
+        }
+      ]
+    }
+  ],
+  "components": {
+    "intro": "Versões das partes que compõem este release candidate.",
+    "rows": [
+      {
+        "name": "Agent (nx-agent)",
+        "version": "0.1.0-rc1",
+        "note": "Windows e Linux; inventário de software e correlação de avisos"
+      },
+      {
+        "name": "Controller (nx-controller)",
+        "version": "0.1.0-rc1",
+        "note": "Console, ingestão, alertas, vulnerabilidades e canal de atualização"
+      },
+      {
+        "name": "Advisory feed (nx-advisory-feed)",
+        "version": "0.1.0-rc1",
+        "note": "Lista assinada de vulnerabilidades conhecidas, refeita a cada seis horas"
+      }
+    ]
+  },
+  "timeline": {
+    "intro": "Histórico de desenvolvimento deste release candidate.",
+    "entries": [
+      {
+        "date": "2026-11-25",
+        "title": "Alertas e resposta",
+        "text": "Alertas com evidência, isolamento, encerramento de processos e quarentena com aprovações."
+      },
+      {
+        "date": "2026-11-26",
+        "title": "Console e políticas",
+        "text": "Políticas com alvos, sincronização de diretório, aplicação de políticas assinadas, serviço e instalador do Windows no laboratório."
+      },
+      {
+        "date": "2026-12-01",
+        "title": "Serviço de vulnerabilidades",
+        "text": "Lista de avisos de quatro fontes públicas, alertas do Controller, componente do painel, site público e instaladores no console."
+      },
+      {
+        "date": "2026-12-02",
+        "title": "Resposta automática e Response Desk",
+        "text": "Resposta automática em simulação e aplicar, e o assistente opcional que recomenda ou solicita um isolamento."
+      },
+      {
+        "date": "2026-12-03",
+        "title": "E-mail, diretório e idiomas",
+        "text": "E-mail em cada passo da resposta, sincronização de diretório dentro do Controller e documentação em três idiomas."
+      }
+    ]
+  },
+  "requirements": [
+    "Windows 10 x64 ou um computador Linux x86-64 baseado em Debian ou RPM para o agente.",
+    "Um Controller: hospedado pelo seu parceiro, ou um servidor com o guia de instalação.",
+    "Os computadores alcançam o Controller em TCP 9443 (hospedado) ou 8443 (servidor próprio)."
+  ],
+  "upgrade": [
+    "Não há atualização a partir da prévia de desenvolvimento: cadastre os computadores novamente."
+  ],
+  "open_source": "A lista de componentes de código aberto, versões e licenças e o software bill of materials são publicados com a versão. Cada build executa uma verificação de licenças."
+}

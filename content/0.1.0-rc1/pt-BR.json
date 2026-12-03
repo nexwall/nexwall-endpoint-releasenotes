@@ -72,11 +72,6 @@
         },
         {
           "tag": "new",
-          "title": "Instaladores no console",
-          "body": "A página Instaladores lista os pacotes Linux (.deb e .rpm) desta versão com o SHA-256 e os oferece para download, ao lado da página que cria os tokens de cadastro."
-        },
-        {
-          "tag": "new",
           "title": "Um Endpoint Controller por cliente, a partir do Partner Portal",
           "body": "O parceiro abre a página Endpoints do portal e entra no Controller próprio do cliente sem uma segunda senha. Cada cliente tem dados separados e um serviço de busca compartilhado mantém os clientes isolados."
         },
@@ -99,26 +94,6 @@
           "tag": "new",
           "title": "Bloqueio no modo de aplicação",
           "body": "O controle de aplicativos e a proteção web agora podem recusar um programa ou um site, no Linux e no Windows. Tudo começa em monitoramento e a página de saúde do computador mostra exatamente o que é aplicado. Os programas são bloqueados pelo nome e um navegador com DNS criptografado pode contornar o filtro web."
-        },
-        {
-          "tag": "new",
-          "title": "Resposta automática",
-          "body": "O Controller pode isolar um equipamento sozinho quando várias detecções diferentes disparam nele. Vem desligada: a simulação registra o que teria sido isolado e não altera nada, e aplicar isola dentro dos limites definidos (gravidade mínima, detecções diferentes necessárias, isolamentos por hora e por equipamento, equipamentos que nunca são isolados). Cada isolamento termina sozinho no limite de tempo. Achados de software vulnerável nunca contam."
-        },
-        {
-          "tag": "new",
-          "title": "Assistente Response Desk (opcional)",
-          "body": "Um serviço assistente operado pela Nexwall pode recomendar ou solicitar um isolamento ou uma liberação. No modo recomendar uma pessoa aprova no console; no modo agir as solicitações dentro dos seus limites são aprovadas sozinhas. Ele recebe apenas detecções (regra, gravidade, título, técnicas e ações de resposta recentes), nunca arquivos, comandos, usuários ou eventos. Vem desligado e cada solicitação é auditada."
-        },
-        {
-          "tag": "new",
-          "title": "E-mail em cada passo da resposta",
-          "body": "As ações de resposta solicitadas, aprovadas, rejeitadas, canceladas, concluídas e com falha são enviadas às suas rotas de notificação, com a ação, o estado e quem a solicitou. O motivo e o resultado ficam no console. O relay de e-mail é definido com os valores do chart mail.host, mail.port, mail.from, mail.plaintextPrivate e mail.implicitTLS."
-        },
-        {
-          "tag": "new",
-          "title": "Sincronização de diretório embutida no Controller",
-          "body": "Conecte o Active Directory (LDAPS) ou o Microsoft Entra ID pela página Diretório, teste e sincronize de forma agendada. O conector nx-dirsync continua disponível para redes que o Controller não alcança."
         }
       ]
     },

@@ -72,11 +72,6 @@
         },
         {
           "tag": "new",
-          "title": "Installers in the console",
-          "body": "The Installers page lists the Linux packages (.deb and .rpm) of this release with their SHA-256 and offers them for download, next to the page that creates enrolment tokens."
-        },
-        {
-          "tag": "new",
           "title": "One Endpoint Controller per customer, from the Partner Portal",
           "body": "A partner opens the Endpoints page of the portal and signs in to the customer’s own Controller without a second password. Each customer has separate data, and a shared search service keeps customers apart."
         },
@@ -99,26 +94,6 @@
           "tag": "new",
           "title": "Blocking in enforce mode",
           "body": "Application control and web protection can now refuse a program or a website, on Linux and Windows. Everything starts in monitor mode and the computer's health page says exactly what is enforced. Programs are blocked by name, and a browser that uses encrypted DNS can bypass the website filter."
-        },
-        {
-          "tag": "new",
-          "title": "Automatic response",
-          "body": "The Controller can isolate a computer by itself when several different detections fire on it. It is off by default: dry run records what would have been isolated and changes nothing, and enforce isolates within the limits you set (minimum severity, different detections needed, isolations per hour and per computer, computers never isolated). Every isolation ends by itself after its time limit. Vulnerable software findings never count."
-        },
-        {
-          "tag": "new",
-          "title": "Response Desk assistant (optional)",
-          "body": "An assistant service operated by Nexwall can recommend or request an isolation or a release. In recommend mode a person approves it in the console; in act mode requests inside your limits are approved by themselves. It receives detections only (rule, severity, title, techniques and recent response actions), never files, commands, users or events. It is off by default and every request is audited."
-        },
-        {
-          "tag": "new",
-          "title": "E-mail for every response step",
-          "body": "Requested, approved, rejected, cancelled, succeeded and failed response actions are sent to your notification routes, with the action, the state and who requested it. The reason and the result stay in the console. The mail relay is set with the chart values mail.host, mail.port, mail.from, mail.plaintextPrivate and mail.implicitTLS."
-        },
-        {
-          "tag": "new",
-          "title": "Directory sync built into the Controller",
-          "body": "Connect Active Directory (LDAPS) or Microsoft Entra ID from the Directory page, test it and sync on a schedule. The nx-dirsync connector remains for networks the Controller cannot reach."
         }
       ]
     },

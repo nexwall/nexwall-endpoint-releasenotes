@@ -100,7 +100,7 @@ GLOBE = ('<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="cu
 def shell(lang, ui, title, body, depth, here, nav_extra=''):
     """here: path of this page below the language folder ('' for the language home, '26.0.0-rc1/' for a release)."""
     base = up(depth)
-    docs_html = ('<a href="%s" rel="noopener">%s</a>' % (esc(SITE['docs_url']), esc(ui['docs_link']))) if SITE.get('docs_url') else ''
+    docs_html = ('<a href="%s" rel="noopener">%s</a>' % (esc(SITE['docs_url'].rstrip('/') + ('' if lang == 'en' else '/' + lang) + '/'), esc(ui['docs_link']))) if SITE.get('docs_url') else ''
     legal_html = (' &middot; <a href="%s%s/legal/terms/">%s</a> &middot; <a href="%s%s/legal/services/">%s</a> &middot; <a href="%s%s/legal/privacy/">%s</a>' % (
         base, lang, esc(ui['terms_link']), base, lang, esc(ui['services_link']), base, lang, esc(ui['privacy_link']))) if SITE.get('legal') else ''
     langs = ''.join(
