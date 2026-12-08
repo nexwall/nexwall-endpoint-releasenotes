@@ -87,7 +87,7 @@
     {
      "tag": "new",
      "title": "Policy for the signed-in user",
-     "body": "Policies assigned to users apply while they are signed in and are removed at sign-out. When several people are signed in, the strictest setting wins."
+     "body": "Policies assigned to users apply while they are signed in and are removed at sign-out. When several people are signed in, the strictest setting wins. Proven in the lab on Linux; not yet proven on Windows. Not available on macOS."
     },
     {
      "tag": "new",
@@ -214,7 +214,7 @@
  "open_source": "The list of open-source components, versions and licences and the software bill of materials are published with the release. Every build runs a licence check.",
  "_draft_note": [
   "DRAFT. Do not register in content/releases.json until every point is closed.",
-  "Lab proofs still open: allow for this computer (Linux), Windows log collection, status icon and Event Log, uninstall protection, web filter after restart, per-user policy.",
+  "Lab proofs still open: allow for this computer (Linux), Windows log collection, status icon and Event Log, uninstall protection, web filter after restart, per-user policy on Windows.",
   "Check the Windows SmartScreen button labels on the lab VM in each language.",
   "Set component versions and date from the final build.",
   "Windows: the system PATH entry and the agent version row are not proven on a Windows computer."
