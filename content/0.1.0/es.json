@@ -109,7 +109,7 @@
     {
      "tag": "fixed",
      "title": "Linux: la falta de un sensor ya no queda oculta",
-     "body": "El paquete de sensores (nexwall-agent-sensors) ahora se ofrece en la página Instaladores. En las versiones candidatas, un equipo Linux sin él mostraba la detección de amenazas y la supervisión del control de aplicaciones como activas aunque no enviaba eventos de procesos ni de red. Ahora las dos se muestran como no conformes, con el motivo. Instale el paquete en todos los equipos Linux."
+     "body": "El paquete de sensores (nexwall-agent-sensors) ahora se ofrece en la página Instaladores. En las versiones candidatas, un equipo Linux sin él mostraba la detección de amenazas y la supervisión del control de aplicaciones como activas aunque no enviaba eventos de procesos ni de red. Ahora las dos se muestran como no conformes, con el motivo. Instale el paquete en todos los equipos Linux. Lo mismo ocurre cuando el sensor Falco no puede ejecutarse (necesita Linux 5.8 o posterior con BTF): la detección de amenazas viene de Falco, así que se muestra como no conforme aunque el otro sensor funcione."
     },
     {
      "tag": "fixed",

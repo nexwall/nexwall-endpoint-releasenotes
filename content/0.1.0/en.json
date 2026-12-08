@@ -109,7 +109,7 @@
     {
      "tag": "fixed",
      "title": "Linux: a missing sensor is no longer hidden",
-     "body": "The sensors package (nexwall-agent-sensors) is now offered on the Installers page. In release candidates, a Linux computer without it showed threat detection and application control monitoring as in place although it sent no process or network events. Both now show as not compliant with the reason. Install the package on every Linux computer."
+     "body": "The sensors package (nexwall-agent-sensors) is now offered on the Installers page. In release candidates, a Linux computer without it showed threat detection and application control monitoring as in place although it sent no process or network events. Both now show as not compliant with the reason. Install the package on every Linux computer. The same applies when the Falco sensor cannot run (it needs Linux 5.8 or newer with BTF): threat detection comes from Falco, so it shows as not compliant even if the other sensor works."
     },
     {
      "tag": "fixed",
