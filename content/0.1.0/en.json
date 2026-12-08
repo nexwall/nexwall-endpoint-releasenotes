@@ -1,0 +1,206 @@
+{
+ "title": "Nexwall Endpoint 0.1.0",
+ "summary": "First stable release: protection activity and checker, certificate recovery, pause and pilot, log collection, proxy support, local status, uninstall protection, per-user policy, bulk device actions and a macOS agent (not proven on hardware).",
+ "overview": "Nexwall Endpoint detects and contains threats on Windows and Linux computers and enforces your policy. It is not an antivirus replacement. Read the known issues and limits before you deploy.",
+ "at_a_glance": [
+  {
+   "label": "Version",
+   "value": "0.1.0"
+  },
+  {
+   "label": "Status",
+   "value": "Stable"
+  },
+  {
+   "label": "Endpoint systems tested",
+   "value": "Windows 10 22H2 and Debian 12 in the lab"
+  },
+  {
+   "label": "Vulnerability coverage",
+   "value": "Debian 12 and 13, Ubuntu 20.04 to 25.10"
+  },
+  {
+   "label": "Event model",
+   "value": "OCSF 1.10.0"
+  },
+  {
+   "label": "Console languages",
+   "value": "English, Spanish, Portuguese, Italian"
+  }
+ ],
+ "sections": [
+  {
+   "id": "whats-new",
+   "title": "What is new",
+   "intro": "Everything below is new since 0.1.0-rc2.",
+   "items": [
+    {
+     "tag": "new",
+     "title": "Protection activity and checker",
+     "body": "The computer's page shows what each protection did and why, and a checker tells you what would happen to a site or program. The agent keeps a local decision log and offers nx-agent doctor and a time-limited diagnostic mode that you can start from the console."
+    },
+    {
+     "tag": "new",
+     "title": "Recovery after a long time offline",
+     "body": "A computer whose certificate expired while it was off recovers by itself, without a new enrolment token, if it expired no more than 180 days ago and the computer is not revoked. Events kept on the computer are delivered."
+    },
+    {
+     "tag": "new",
+     "title": "Pause or pilot one protection",
+     "body": "From the computer's page you can pause one protection for 15 minutes to 4 hours, or run a pilot for up to 72 hours. The agent ends it on its own clock, also when offline. Approval by a second administrator applies where your tenant requires it."
+    },
+    {
+     "tag": "new",
+     "title": "Allow one site or program on one computer",
+     "body": "From a blocked row in Protection activity you can allow a domain or a program on that computer only, for 1 hour to 30 days. It ends by itself on the computer's own clock. Locked settings cannot be excepted, and a second administrator approves where your tenant requires it."
+    },
+    {
+     "tag": "new",
+     "title": "Collect logs from a computer",
+     "body": "Ask one computer for its agent logs and status from the console. Only a fixed list of files is collected, secrets are removed, and the request is audited. Limits: 2 MiB per file and 8 MiB per collection."
+    },
+    {
+     "tag": "new",
+     "title": "Better information for support",
+     "body": "The computer's page shows the last nx-agent doctor result taken from a log collection. Support diagnostics include the policies that matched or were skipped and the protection decisions of the last 24 hours."
+    },
+    {
+     "tag": "new",
+     "title": "Agent through a proxy",
+     "body": "The agent reaches the Controller through an HTTP CONNECT proxy. TLS inspection of the Controller connection, SOCKS and PAC/WPAD are not supported."
+    },
+    {
+     "tag": "new",
+     "title": "Status on the computer",
+     "body": "nx-agent status explains in plain language what the agent is doing. Windows also has a status icon, a Start menu entry and documented Event Log ids."
+    },
+    {
+     "tag": "new",
+     "title": "Uninstall protection",
+     "body": "When enforced, removing the agent or stopping its service needs a one-time code from the console, valid for 15 minutes to 24 hours."
+    },
+    {
+     "tag": "new",
+     "title": "Devices: export and bulk actions",
+     "body": "Export the device list as CSV, and add or remove tags or revoke up to 500 computers at once, with a preview first."
+    },
+    {
+     "tag": "new",
+     "title": "Policy for the signed-in user",
+     "body": "Policies assigned to users apply while they are signed in and are removed at sign-out. When several people are signed in, the strictest setting wins."
+    },
+    {
+     "tag": "new",
+     "title": "macOS agent (pilot, not proven on hardware)",
+     "body": "A macOS agent with host firewall, isolation, process termination, quarantine, updates, web protection (a local DNS name filter and the packet filter) and application control (deny-listed programs are terminated shortly after they start; shown as MONITOR_ONLY) is included. It has not been tested on a Mac. Device control and YARA scanning are not available on macOS."
+    }
+   ]
+  },
+  {
+   "id": "improvements",
+   "title": "Changes, fixes and limits",
+   "intro": "",
+   "items": [
+    {
+     "tag": "improved",
+     "title": "Response channel default",
+     "body": "New installations have the response channel on once a policy key is configured. Upgrades keep their current setting. NEXWALL_RESPONSE=off turns it off."
+    },
+    {
+     "tag": "fixed",
+     "title": "Linux: application control could freeze the computer",
+     "body": "In enforce mode a release candidate could stop every program from starting. Blocking now runs in a separate process. Update computers that run a release candidate before you set application control to enforce."
+    },
+    {
+     "tag": "fixed",
+     "title": "Web protection stays on after a restart",
+     "body": "In release candidates, blocking by name was switched off after an agent or computer restart until the next policy change, and on Windows the setting could still be shown as enforced. The filter now returns with the agent, and a filter that is not running is shown as non-compliant and repaired. Update all computers that run a release candidate."
+    },
+    {
+     "tag": "fixed",
+     "title": "Computers accept the policy of a restored Controller",
+     "body": "After a backup was restored, computers refused its policy as older than the one they already had. The restore now moves the policy revision and the update sequence forward. Revoke, enrol and publish again whatever was done after the backup was taken."
+    },
+    {
+     "tag": "fixed",
+     "title": "Hosted Controllers on Windows and macOS",
+     "body": "The server name of a hosted Controller can be set at installation (NEXWALL_SERVER_NAME) and is kept when the agent is configured again."
+    },
+    {
+     "tag": "fixed",
+     "title": "More accurate nx-agent doctor",
+     "body": "A refused or rolled back policy is reported as a failure, and the connection test no longer fails wrongly with a hosted Controller or with the certificate file name written by the installer."
+    },
+    {
+     "tag": "improved",
+     "title": "Windows installers and SmartScreen",
+     "body": "The Windows installer of this release is not signed with an Extended Validation certificate. Windows SmartScreen may warn that the publisher is unknown. Download the installer only from your Controller console, compare its SHA-256 with the value shown there, and then choose More info and Run anyway. Managed deployment tools can distribute the verified file."
+    },
+    {
+     "tag": "improved",
+     "title": "Local administrators",
+     "body": "A person with local administrator or root rights can still interfere with the agent. Uninstall protection prevents mistakes and unnoticed removal; it is not a barrier against an administrator of the computer."
+    }
+   ]
+  }
+ ],
+ "components": {
+  "intro": "Versions of the parts that make up this release.",
+  "rows": [
+   {
+    "name": "Agent (nx-agent)",
+    "version": "0.1.0",
+    "note": "Windows, Linux and macOS (pilot); software inventory and advisory matching"
+   },
+   {
+    "name": "Controller (nx-controller)",
+    "version": "0.1.0",
+    "note": "Console, ingest, alerts, vulnerabilities and update channel"
+   },
+   {
+    "name": "Advisory feed (nx-advisory-feed)",
+    "version": "0.1.0",
+    "note": "Signed list of known vulnerabilities, rebuilt every six hours"
+   }
+  ]
+ },
+ "timeline": {
+  "intro": "From the second release candidate to 0.1.0.",
+  "entries": [
+   {
+    "date": "2026-12-04",
+    "title": "Protection activity",
+    "text": "Decision log, checker and diagnostics."
+   },
+   {
+    "date": "2026-12-07",
+    "title": "Operations",
+    "text": "Certificate recovery, pause and pilot, log collection, proxy, local status, uninstall protection, bulk actions, per-user policy and the macOS agent."
+   },
+   {
+    "date": "2026-12-08",
+    "title": "Hardening",
+    "text": "Fixes for application control on Linux, web protection after a restart and Controller restore; upgrade and rollback tests."
+   }
+  ]
+ },
+ "requirements": [
+  "Windows 10 x64 or a Debian-based or RPM-based Linux x86-64 computer for the agent.",
+  "A Controller: hosted by your partner, or one server running the install guide.",
+  "Computers reach the Controller on TCP 9443 (hosted) or 8443 (own server).",
+  "macOS is a pilot: the agent has not been tested on a Mac."
+ ],
+ "upgrade": [
+  "Upgrade the Controller first: unpack the new release and run install.sh again. It takes a backup before it changes anything.",
+  "Then update the computers with the signed agent update or the new package. The configuration of each computer is kept.",
+  "Update agents of release candidates before you set application control to enforce on Linux.",
+  "Before you roll a Controller back, remove exceptions, pauses and pilots."
+ ],
+ "open_source": "The list of open-source components, versions and licences and the software bill of materials are published with the release. Every build runs a licence check.",
+ "_draft_note": [
+  "DRAFT. Do not register in content/releases.json until every point is closed.",
+  "Lab proofs still open: allow for this computer (Linux), Windows log collection, status icon and Event Log, uninstall protection, web filter after restart, per-user policy; second approver of bulk revoke.",
+  "Check the Windows SmartScreen button labels on the lab VM in each language.",
+  "Set component versions and date from the final build."
+ ]
+}
