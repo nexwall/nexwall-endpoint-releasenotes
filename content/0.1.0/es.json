@@ -108,6 +108,11 @@
     },
     {
      "tag": "fixed",
+     "title": "Linux: la falta de un sensor ya no queda oculta",
+     "body": "El paquete de sensores (nexwall-agent-sensors) ahora se ofrece en la página Instaladores. En las versiones candidatas, un equipo Linux sin él mostraba la detección de amenazas y la supervisión del control de aplicaciones como activas aunque no enviaba eventos de procesos ni de red. Ahora las dos se muestran como no conformes, con el motivo. Instale el paquete en todos los equipos Linux."
+    },
+    {
+     "tag": "fixed",
      "title": "Linux: el control de aplicaciones podía congelar el equipo",
      "body": "En modo de bloqueo, una versión candidata podía impedir que arrancara cualquier programa. El bloqueo se ejecuta ahora en un proceso aparte. Actualice los equipos con una versión candidata antes de poner el control de aplicaciones en bloqueo."
     },

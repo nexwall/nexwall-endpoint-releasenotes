@@ -108,6 +108,11 @@
     },
     {
      "tag": "fixed",
+     "title": "Linux: a missing sensor is no longer hidden",
+     "body": "The sensors package (nexwall-agent-sensors) is now offered on the Installers page. In release candidates, a Linux computer without it showed threat detection and application control monitoring as in place although it sent no process or network events. Both now show as not compliant with the reason. Install the package on every Linux computer."
+    },
+    {
+     "tag": "fixed",
      "title": "Linux: application control could freeze the computer",
      "body": "In enforce mode a release candidate could stop every program from starting. Blocking now runs in a separate process. Update computers that run a release candidate before you set application control to enforce."
     },
