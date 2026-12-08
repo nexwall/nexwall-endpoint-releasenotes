@@ -132,6 +132,21 @@
      "body": "A refused or rolled back policy is reported as a failure, and the connection test no longer fails wrongly with a hosted Controller or with the certificate file name written by the installer."
     },
     {
+     "tag": "fixed",
+     "title": "Linux packages require nftables",
+     "body": "On a system without nftables the whole policy was rolled back. The deb and rpm packages now require nftables. Install them with apt or dnf so that it is installed automatically."
+    },
+    {
+     "tag": "improved",
+     "title": "Agent version in the console",
+     "body": "The computer's page shows the agent version, and the Windows installer adds the agent folder to the system PATH."
+    },
+    {
+     "tag": "improved",
+     "title": "Tighter access and validation",
+     "body": "Only administrators can list and download collected logs. Certificate recovery accepts only the latest certificate of a computer, and a pause or exception dated in the future is ignored."
+    },
+    {
      "tag": "improved",
      "title": "Windows installers and SmartScreen",
      "body": "The Windows installer of this release is not code-signed. Windows SmartScreen may warn that the publisher is unknown. Download the installer only from your Controller console, compare its SHA-256 with the value shown there, and then choose More info and Run anyway. Managed deployment tools can distribute the verified file."
@@ -201,6 +216,7 @@
   "DRAFT. Do not register in content/releases.json until every point is closed.",
   "Lab proofs still open: allow for this computer (Linux), Windows log collection, status icon and Event Log, uninstall protection, web filter after restart, per-user policy.",
   "Check the Windows SmartScreen button labels on the lab VM in each language.",
-  "Set component versions and date from the final build."
+  "Set component versions and date from the final build.",
+  "Windows: the system PATH entry and the agent version row are not proven on a Windows computer."
  ]
 }

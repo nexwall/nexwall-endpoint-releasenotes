@@ -132,6 +132,21 @@
      "body": "Una política rechazada o revertida se informa como fallo, y la prueba de conexión ya no falla por error con un Controller alojado o con el nombre de archivo de certificado que escribe el instalador."
     },
     {
+     "tag": "fixed",
+     "title": "Los paquetes de Linux requieren nftables",
+     "body": "En un sistema sin nftables se revertía toda la política. Los paquetes deb y rpm ahora requieren nftables. Instálelos con apt o dnf para que se instale automáticamente."
+    },
+    {
+     "tag": "improved",
+     "title": "Versión del agente en la consola",
+     "body": "La página del equipo muestra la versión del agente, y el instalador de Windows agrega la carpeta del agente al PATH del sistema."
+    },
+    {
+     "tag": "improved",
+     "title": "Acceso y validación más estrictos",
+     "body": "Solo los administradores pueden ver y descargar los registros recogidos. La recuperación de certificado acepta únicamente el certificado más reciente del equipo, y se ignora una pausa o excepción con fecha futura."
+    },
+    {
      "tag": "improved",
      "title": "Instaladores de Windows y SmartScreen",
      "body": "El instalador de Windows de esta versión no está firmado digitalmente. Windows SmartScreen puede avisar de que el editor es desconocido. Descargue el instalador solo desde la consola de su Controller, compare su SHA-256 con el valor que allí se muestra y después elija Más información y Ejecutar de todas formas. Las herramientas de distribución gestionada pueden repartir el archivo ya verificado."
