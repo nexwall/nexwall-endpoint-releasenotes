@@ -199,7 +199,7 @@
  "open_source": "The list of open-source components, versions and licences and the software bill of materials are published with the release. Every build runs a licence check.",
  "_draft_note": [
   "DRAFT. Do not register in content/releases.json until every point is closed.",
-  "Lab proofs still open: allow for this computer (Linux), Windows log collection, status icon and Event Log, uninstall protection, web filter after restart, per-user policy; second approver of bulk revoke.",
+  "Lab proofs still open: allow for this computer (Linux), Windows log collection, status icon and Event Log, uninstall protection, web filter after restart, per-user policy.",
   "Check the Windows SmartScreen button labels on the lab VM in each language.",
   "Set component versions and date from the final build."
  ]
