@@ -118,6 +118,11 @@
     },
     {
      "tag": "fixed",
+     "title": "Linux: a proteção web em modo monitor agora informa",
+     "body": "Nas versões candidatas, o modo monitor no Linux não informava nada, embora a configuração aparecesse como aplicada. Quando há um domínio ou uma categoria na lista, as consultas DNS passam agora pelo filtro local do agente, que as registra e entrega as respostas sem alteração. A mudança de monitor para aplicar também aparece na hora."
+    },
+    {
+     "tag": "fixed",
      "title": "Os computadores aceitam a política de um Controller restaurado",
      "body": "Depois de restaurar um backup, os computadores recusavam a política por ser mais antiga que a que já tinham. A restauração agora avança a revisão da política e a sequência de atualizações. Revogue, inscreva e publique novamente o que foi feito depois do backup."
     },

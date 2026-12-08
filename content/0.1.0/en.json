@@ -118,6 +118,11 @@
     },
     {
      "tag": "fixed",
+     "title": "Linux: web protection in monitor mode now reports",
+     "body": "In release candidates, monitor mode on Linux reported nothing although the setting was shown as in place. When a domain or a category is listed, DNS questions now pass through the agent's local filter, which records them and passes the answers on unchanged. A switch from monitor to enforce also shows up at once."
+    },
+    {
+     "tag": "fixed",
      "title": "Computers accept the policy of a restored Controller",
      "body": "After a backup was restored, computers refused its policy as older than the one they already had. The restore now moves the policy revision and the update sequence forward. Revoke, enrol and publish again whatever was done after the backup was taken."
     },
