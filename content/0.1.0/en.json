@@ -134,7 +134,7 @@
     {
      "tag": "improved",
      "title": "Windows installers and SmartScreen",
-     "body": "The Windows installer of this release is not signed with an Extended Validation certificate. Windows SmartScreen may warn that the publisher is unknown. Download the installer only from your Controller console, compare its SHA-256 with the value shown there, and then choose More info and Run anyway. Managed deployment tools can distribute the verified file."
+     "body": "The Windows installer of this release is not code-signed. Windows SmartScreen may warn that the publisher is unknown. Download the installer only from your Controller console, compare its SHA-256 with the value shown there, and then choose More info and Run anyway. Managed deployment tools can distribute the verified file."
     },
     {
      "tag": "improved",

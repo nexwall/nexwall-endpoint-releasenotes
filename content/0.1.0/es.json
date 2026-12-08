@@ -134,7 +134,7 @@
     {
      "tag": "improved",
      "title": "Instaladores de Windows y SmartScreen",
-     "body": "El instalador de Windows de esta versión no está firmado con un certificado de validación extendida. Windows SmartScreen puede avisar de que el editor es desconocido. Descargue el instalador solo desde la consola de su Controller, compare su SHA-256 con el valor que allí se muestra y después elija Más información y Ejecutar de todas formas. Las herramientas de distribución gestionada pueden repartir el archivo ya verificado."
+     "body": "El instalador de Windows de esta versión no está firmado digitalmente. Windows SmartScreen puede avisar de que el editor es desconocido. Descargue el instalador solo desde la consola de su Controller, compare su SHA-256 con el valor que allí se muestra y después elija Más información y Ejecutar de todas formas. Las herramientas de distribución gestionada pueden repartir el archivo ya verificado."
     },
     {
      "tag": "improved",
