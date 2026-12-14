@@ -93,6 +93,11 @@
      "tag": "new",
      "title": "Agente para macOS (piloto, no probado en hardware)",
      "body": "Se incluye un agente para macOS con firewall del equipo, aislamiento, finalización de procesos, cuarentena, actualizaciones, protección web (un filtro local de nombres DNS y el filtro de paquetes) y control de aplicaciones (los programas bloqueados se terminan poco después de iniciarse; se muestra como MONITOR_ONLY). No se ha probado en un Mac. En macOS no están disponibles el control de dispositivos ni el análisis YARA."
+    },
+    {
+     "tag": "new",
+     "title": "Manual de soporte, Guía de instalación y la certificación NES",
+     "body": "El Manual de soporte (unas 90 páginas) y la Guía de instalación están disponibles en PDF en inglés, español y portugués en el sitio de soporte. Una nueva certificación, Nexwall Endpoint Support (NES), forma al personal de soporte en las diez tareas diarias (inscribir, aplicar una política, averiguar por qué algo se bloqueó, diagnósticos, pausar una protección, recopilar registros, aislar y liberar, recuperación del certificado, actualización y reversión, escalar) con diez videos cortos, un banco de preguntas y el Manual de soporte como descarga. Se suma a las certificaciones Administrator (NEA) y Responder (NER) del sitio de capacitación."
     }
    ]
   },
@@ -211,6 +216,11 @@
     "date": "2026-12-08",
     "title": "Refuerzo",
     "text": "Correcciones del control de aplicaciones en Linux, la protección web tras un reinicio y la restauración del Controller; pruebas de actualización y reversión."
+   },
+   {
+    "date": "2026-12-14",
+    "title": "Manual de soporte y NES",
+    "text": "Manual de soporte en PDF, Guía de instalación y la certificación NES publicados."
    }
   ]
  },

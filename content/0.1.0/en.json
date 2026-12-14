@@ -93,6 +93,11 @@
      "tag": "new",
      "title": "macOS agent (pilot, not proven on hardware)",
      "body": "A macOS agent with host firewall, isolation, process termination, quarantine, updates, web protection (a local DNS name filter and the packet filter) and application control (deny-listed programs are terminated shortly after they start; shown as MONITOR_ONLY) is included. It has not been tested on a Mac. Device control and YARA scanning are not available on macOS."
+    },
+    {
+     "tag": "new",
+     "title": "Support Manual, Installation Guide and the NES certification",
+     "body": "The Support Manual (about 90 pages) and the Installation Guide are available as PDF in English, Spanish and Portuguese on the support site. A new certification, Nexwall Endpoint Support (NES), trains support staff on the ten everyday support tasks (enrol, apply a policy, find out why something was blocked, diagnostics, pause a protection, collect logs, isolate and release, certificate recovery, update and rollback, escalate) with ten short videos, a question bank and the Support Manual as a download. It joins the Administrator (NEA) and Responder (NER) certifications on the training site."
     }
    ]
   },
@@ -211,6 +216,11 @@
     "date": "2026-12-08",
     "title": "Hardening",
     "text": "Fixes for application control on Linux, web protection after a restart and Controller restore; upgrade and rollback tests."
+   },
+   {
+    "date": "2026-12-14",
+    "title": "Support Manual and NES",
+    "text": "Support Manual PDF, Installation Guide and the NES certification published."
    }
   ]
  },
