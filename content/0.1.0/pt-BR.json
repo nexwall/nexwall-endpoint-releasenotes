@@ -108,6 +108,11 @@
     },
     {
      "tag": "fixed",
+     "title": "A fila de eventos não enche mais",
+     "body": "Nas versões candidatas, os eventos continuavam na fila do Controller depois de processados. Quando a fila atingia o limite (1 GiB, salvo se alterado), o Controller respondia 503 a cada novo evento e os computadores guardavam os eventos até haver espaço. Agora o Controller remove os eventos já processados pela indexação e pelos alertas quando a fila passa da metade da capacidade."
+    },
+    {
+     "tag": "fixed",
      "title": "Linux: a falta de um sensor não fica mais escondida",
      "body": "O pacote de sensores (nexwall-agent-sensors) agora é oferecido na página Instaladores. Nas versões candidatas, um computador Linux sem ele mostrava a detecção de ameaças e o monitoramento do controle de aplicativos como ativos, embora não enviasse eventos de processos nem de rede. Agora os dois aparecem como não conformes, com o motivo. Instale o pacote em todos os computadores Linux. O mesmo vale quando o sensor Falco não consegue rodar (precisa de Linux 5.8 ou mais novo com BTF): a detecção de ameaças vem do Falco, então aparece como não conforme mesmo que o outro sensor funcione."
     },
@@ -217,6 +222,7 @@
  ],
  "upgrade": [
   "Atualize primeiro o Controller: descompacte a versão nova e execute o install.sh de novo. Ele faz um backup antes de mudar qualquer coisa.",
+  "Somente se você criou as próprias contas do NATS: permita que o indexador publique em $JS.API.STREAM.PURGE.NX_EVENTS. Sem essa permissão os eventos processados não são removidos e a fila pode encher novamente.",
   "Depois atualize os computadores com a atualização assinada do agente ou com o pacote novo. A configuração de cada computador é mantida.",
   "Atualize os agentes de versões candidatas antes de colocar o controle de aplicativos em bloqueio no Linux.",
   "Antes de reverter um Controller, remova exceções, pausas e pilotos."

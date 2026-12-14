@@ -108,6 +108,11 @@
     },
     {
      "tag": "fixed",
+     "title": "The event queue no longer fills up",
+     "body": "In release candidates, events stayed in the Controller's queue after they had been processed. When the queue reached its limit (1 GiB unless you changed it), the Controller answered 503 to every new event and the computers kept their events until there was room. The Controller now removes events that both indexing and alerting have processed, once the queue is more than half full."
+    },
+    {
+     "tag": "fixed",
      "title": "Linux: a missing sensor is no longer hidden",
      "body": "The sensors package (nexwall-agent-sensors) is now offered on the Installers page. In release candidates, a Linux computer without it showed threat detection and application control monitoring as in place although it sent no process or network events. Both now show as not compliant with the reason. Install the package on every Linux computer. The same applies when the Falco sensor cannot run (it needs Linux 5.8 or newer with BTF): threat detection comes from Falco, so it shows as not compliant even if the other sensor works."
     },
@@ -217,6 +222,7 @@
  ],
  "upgrade": [
   "Upgrade the Controller first: unpack the new release and run install.sh again. It takes a backup before it changes anything.",
+  "Only if you created your own NATS accounts: allow the indexer to publish to $JS.API.STREAM.PURGE.NX_EVENTS. Without this permission processed events are not removed and the queue can fill up again.",
   "Then update the computers with the signed agent update or the new package. The configuration of each computer is kept.",
   "Update agents of release candidates before you set application control to enforce on Linux.",
   "Before you roll a Controller back, remove exceptions, pauses and pilots."
