@@ -1,0 +1,231 @@
+{
+  "title": "Nexwall Endpoint 26.1.0",
+  "summary": "Primeira versão estável: atividade de proteção e verificador, pausa e piloto, coleta de logs, proteção contra desinstalação, um piloto para macOS, um único endereço para os agentes dos Controllers hospedados. Leia os problemas conhecidos e os limites antes de implantar.",
+  "overview": "O Nexwall Endpoint detecta e contém ameaças em computadores Windows e Linux e aplica a sua política. Ele não substitui um antivírus. Um agente para macOS está incluído como piloto, que não foi testado em um Mac. Leia os problemas conhecidos e os limites antes de implantar.",
+  "at_a_glance": [
+    {
+      "label": "Versão",
+      "value": "26.1.0"
+    },
+    {
+      "label": "Status",
+      "value": "Estável"
+    },
+    {
+      "label": "Sistemas testados",
+      "value": "Windows 10 22H2 e Debian 12 no laboratório; macOS é um piloto, não testado em um Mac"
+    },
+    {
+      "label": "Cobertura de vulnerabilidades",
+      "value": "Debian 12 e 13, Ubuntu 20.04 a 25.10"
+    },
+    {
+      "label": "Modelo de eventos",
+      "value": "OCSF 1.10.0"
+    },
+    {
+      "label": "Idiomas do console",
+      "value": "Inglês, espanhol, português, italiano"
+    }
+  ],
+  "sections": [
+    {
+      "id": "whats-new",
+      "title": "Novidades",
+      "intro": "Tudo abaixo é novo desde a 0.1.0-rc2.",
+      "items": [
+        {
+          "tag": "new",
+          "title": "Atividade de proteção e verificador",
+          "body": "A página do computador mostra o que cada proteção fez e por quê, e um verificador informa o que aconteceria com um site ou programa. O agente mantém um registro local de decisões e oferece o nx-agent doctor e um modo de diagnóstico com tempo limitado."
+        },
+        {
+          "tag": "new",
+          "title": "Permitir um site ou programa em um computador",
+          "body": "Em uma linha bloqueada da Atividade de proteção você pode permitir um domínio ou um programa somente naquele computador, de 1 hora a 30 dias. Termina sozinho pelo relógio do próprio computador. Configurações travadas não aceitam exceção, e um segundo administrador aprova onde a sua organização exige."
+        },
+        {
+          "tag": "new",
+          "title": "Política pelo usuário conectado",
+          "body": "As políticas atribuídas a usuários valem enquanto eles estão conectados e são removidas na saída. Com várias pessoas conectadas, vale a configuração mais restritiva."
+        },
+        {
+          "tag": "new",
+          "title": "Recuperação após muito tempo offline",
+          "body": "Um computador cujo certificado venceu enquanto estava desligado se recupera sozinho, sem um novo token de cadastro, se venceu há no máximo 180 dias e o computador não foi revogado. Os eventos guardados no computador são entregues."
+        },
+        {
+          "tag": "new",
+          "title": "Pausar ou testar uma proteção",
+          "body": "Na página do computador você pode pausar uma proteção de 15 minutos a 4 horas, ou rodar um piloto de até 72 horas. O agente encerra pelo próprio relógio, mesmo offline. A aprovação de um segundo administrador vale onde a sua organização a exige."
+        },
+        {
+          "tag": "new",
+          "title": "Coletar logs de um computador",
+          "body": "Peça pelo console os logs e o status do agente de um computador. Somente uma lista fixa de arquivos é coletada, os segredos são removidos e o pedido é auditado. Limites: 2 MiB por arquivo e 8 MiB por coleta."
+        },
+        {
+          "tag": "new",
+          "title": "Mais informações para o suporte",
+          "body": "A página do computador mostra o último resultado do nx-agent doctor obtido em uma coleta de logs. O diagnóstico para o suporte inclui as políticas aplicadas ou ignoradas e as decisões de proteção das últimas 24 horas."
+        },
+        {
+          "tag": "new",
+          "title": "Agente através de um proxy",
+          "body": "O agente alcança o Controller por um proxy HTTP CONNECT. Inspeção TLS da conexão com o Controller, SOCKS e PAC/WPAD não são suportados."
+        },
+        {
+          "tag": "new",
+          "title": "Status no computador",
+          "body": "O nx-agent status explica em linguagem simples o que o agente está fazendo. No Windows há também um ícone de status, um atalho no menu Iniciar e IDs documentados no Visualizador de Eventos."
+        },
+        {
+          "tag": "new",
+          "title": "Proteção contra desinstalação",
+          "body": "Quando aplicada, remover o agente ou parar o serviço exige um código de uso único do console, válido de 15 minutos a 24 horas."
+        },
+        {
+          "tag": "new",
+          "title": "Dispositivos: exportação e ações em massa",
+          "body": "Exporte a lista de dispositivos em CSV e adicione ou remova tags ou revogue até 500 computadores de uma vez, com uma prévia antes."
+        },
+        {
+          "tag": "new",
+          "title": "Agente para macOS (piloto, não comprovado em hardware)",
+          "body": "Está incluído um agente para macOS com firewall do computador, isolamento, encerramento de processos, quarentena, atualizações, proteção web (um filtro local de nomes DNS e o filtro de pacotes) e controle de aplicativos (programas bloqueados são encerrados logo depois de iniciarem; exibido como MONITOR_ONLY). Ele não foi testado em um Mac. Controle de dispositivos e varredura YARA não estão disponíveis no macOS."
+        },
+        {
+          "tag": "new",
+          "title": "Controller hospedado: um único endereço para os agentes",
+          "body": "Os agentes de um Controller hospedado pela Nexwall se conectam a endpoint-agent.nexwall.com.br na porta 9443. O console continua em endpoint.nexwall.com.br. Os instaladores preenchem o endereço hospedado ao informar o nome do cliente, então só o nome e o token de inscrição são necessários. Libere TCP 9443 de saída para esse nome."
+        },
+        {
+          "tag": "new",
+          "title": "Documentação e certificação",
+          "body": "Um Guia de instalação e um Manual de suporte em inglês, espanhol e português, uma videoteca de suporte e a certificação Nexwall Endpoint Support (NES) para quem dá suporte a clientes."
+        }
+      ]
+    },
+    {
+      "id": "improvements",
+      "title": "Mudanças e limites",
+      "intro": "",
+      "items": [
+        {
+          "tag": "fixed",
+          "title": "Linux: o controle de aplicativos podia travar o computador",
+          "body": "No modo de bloqueio, uma versão candidata podia impedir que qualquer programa iniciasse. O bloqueio agora roda em um processo separado. Atualize os computadores com versão candidata antes de colocar o controle de aplicativos em bloqueio."
+        },
+        {
+          "tag": "fixed",
+          "title": "A proteção web continua ativa após reiniciar",
+          "body": "Nas versões candidatas, o bloqueio por nome ficava desligado após reiniciar o agente ou o computador até a próxima mudança de política, e no Windows a configuração ainda podia aparecer como aplicada. Agora o filtro volta junto com o agente, e um filtro que não está em execução aparece como fora de conformidade e é reparado. Atualize todos os computadores com versão candidata."
+        },
+        {
+          "tag": "fixed",
+          "title": "Controller hospedado em Windows e macOS",
+          "body": "O nome do servidor de um Controller hospedado pode ser informado na instalação (NEXWALL_SERVER_NAME) e é mantido quando o agente é configurado de novo."
+        },
+        {
+          "tag": "fixed",
+          "title": "nx-agent doctor mais preciso",
+          "body": "Uma política recusada ou revertida é informada como falha, e o teste de conexão não falha mais por engano com um Controller hospedado ou com o nome de arquivo de certificado gravado pelo instalador."
+        },
+        {
+          "tag": "fixed",
+          "title": "Os computadores aceitam a política de um Controller restaurado",
+          "body": "Depois de restaurar um backup, os computadores recusavam a política por ser mais antiga que a que já tinham. A restauração agora avança a revisão da política e a sequência de atualizações. Revogue, inscreva e publique novamente o que foi feito depois do backup."
+        },
+        {
+          "tag": "fixed",
+          "title": "Os pacotes Linux exigem o nftables",
+          "body": "Em um sistema sem nftables, toda a política era revertida. Os pacotes deb e rpm agora exigem o nftables. Instale com apt ou dnf para que ele seja instalado automaticamente."
+        },
+        {
+          "tag": "improved",
+          "title": "Padrão do canal de resposta",
+          "body": "Novas instalações têm o canal de resposta ligado quando há uma chave de política configurada. Atualizações mantêm a configuração atual. NEXWALL_RESPONSE=off o desliga."
+        },
+        {
+          "tag": "improved",
+          "title": "Instaladores do Windows e SmartScreen",
+          "body": "O instalador do Windows desta versão não é assinado com um certificado de validação estendida. O Windows SmartScreen pode avisar que o editor é desconhecido. Baixe o instalador somente pelo console do seu Controller, compare o SHA-256 com o valor mostrado ali e então escolha Mais informações e Executar assim mesmo. Ferramentas de implantação gerenciada podem distribuir o arquivo verificado."
+        },
+        {
+          "tag": "improved",
+          "title": "Administradores locais",
+          "body": "Uma pessoa com direitos de administrador local ou root ainda pode interferir no agente. A proteção contra desinstalação evita erros e remoções despercebidas; ela não é uma barreira contra um administrador do computador."
+        }
+      ]
+    }
+  ],
+  "components": {
+    "intro": "Versões das partes que compõem esta versão.",
+    "rows": [
+      {
+        "name": "Agent (nx-agent)",
+        "version": "26.1.0",
+        "note": "Windows e Linux; inventário de software e correlação de avisos"
+      },
+      {
+        "name": "Controller (nx-controller)",
+        "version": "26.1.0",
+        "note": "Console, ingestão, alertas, vulnerabilidades e canal de atualização"
+      },
+      {
+        "name": "Advisory feed (nx-advisory-feed)",
+        "version": "contínua",
+        "note": "Lista assinada de vulnerabilidades conhecidas, refeita a cada seis horas"
+      }
+    ]
+  },
+  "timeline": {
+    "intro": "Histórico de desenvolvimento desta versão.",
+    "entries": [
+      {
+        "date": "2026-11-25",
+        "title": "Alertas e resposta",
+        "text": "Alertas com evidência, isolamento, encerramento de processos e quarentena com aprovações."
+      },
+      {
+        "date": "2026-11-26",
+        "title": "Console e políticas",
+        "text": "Políticas com alvos, sincronização de diretório, aplicação de políticas assinadas, serviço e instalador do Windows no laboratório."
+      },
+      {
+        "date": "2026-12-01",
+        "title": "Serviço de vulnerabilidades",
+        "text": "Lista de avisos de quatro fontes públicas, alertas do Controller, componente do painel, site público e instaladores no console."
+      },
+      {
+        "date": "2026-12-02",
+        "title": "Resposta automática e Response Desk",
+        "text": "Resposta automática em simulação e aplicar, e o assistente opcional que recomenda ou solicita um isolamento."
+      },
+      {
+        "date": "2026-12-03",
+        "title": "E-mail, diretório e idiomas",
+        "text": "E-mail em cada passo da resposta, sincronização de diretório dentro do Controller e documentação em três idiomas."
+      },
+      {
+        "date": "2026-12-08",
+        "title": "Ferramentas de suporte e recuperação",
+        "text": "Recuperação após muito tempo offline, pausa ou piloto, coleta de logs, proteção contra desinstalação, exportação e ações em massa de dispositivos, política pelo usuário conectado e o piloto para macOS."
+      },
+      {
+        "date": "2026-12-14",
+        "title": "Endereço hospedado e licenciamento por postos",
+        "text": "Um único endereço para os agentes dos Controllers hospedados e licenciamento por postos entre o Controller, o servidor de licenças e o portal de parceiros."
+      }
+    ]
+  },
+  "requirements": [
+    "Windows 10 x64 ou um computador Linux x86-64 baseado em Debian ou RPM para o agente.",
+    "Um Controller: hospedado pelo seu parceiro, ou um servidor com o guia de instalação.",
+    "Os computadores alcançam o Controller em TCP 9443 (hospedado) ou 8443 (servidor próprio)."
+  ],
+  "upgrade": [
+    "Não há atualização a partir da prévia de desenvolvimento: cadastre os computadores novamente."
+  ],
+  "open_source": "A lista de componentes de código aberto, versões e licenças e o software bill of materials são publicados com a versão. Cada build executa uma verificação de licenças."
+}
