@@ -1,6 +1,6 @@
 {
   "title": "Nexwall Endpoint 26.1.0",
-  "summary": "Primeira versão estável: atividade de proteção e verificador, pausa e piloto, coleta de logs, proteção contra desinstalação, um piloto para macOS, um único endereço para os agentes dos Controllers hospedados. Leia os problemas conhecidos e os limites antes de implantar.",
+  "summary": "Primeira versão estável: atividade de proteção e verificador, pausa e piloto, coleta de logs, proteção contra desinstalação, um piloto para macOS, um único endereço para os agentes dos Controllers hospedados e licenciamento por postos. Leia os problemas conhecidos e os limites antes de implantar.",
   "overview": "O Nexwall Endpoint detecta e contém ameaças em computadores Windows e Linux e aplica a sua política. Ele não substitui um antivírus. Um agente para macOS está incluído como piloto, que não foi testado em um Mac. Leia os problemas conhecidos e os limites antes de implantar.",
   "at_a_glance": [
     {
@@ -103,6 +103,11 @@
           "tag": "new",
           "title": "Documentação e certificação",
           "body": "Um Guia de instalação e um Manual de suporte em inglês, espanhol e português, uma videoteca de suporte e a certificação Nexwall Endpoint Support (NES) para quem dá suporte a clientes."
+        },
+        {
+          "tag": "new",
+          "title": "Licenciamento por postos",
+          "body": "O Endpoint é licenciado por postos, um por computador inscrito. Um cliente novo tem um teste de 30 dias com 10 postos. Pacotes de 50, 250 e 1000 computadores são comprados no portal de parceiros pelos preços dos firewalls, por 6 ou 12 meses; clientes com 15 computadores ou menos compram o pacote de 50 por um ano. No limite mais 10% nenhum computador novo é inscrito, e após o prazo e 30 dias de carência as políticas e as ações de resposta ficam somente leitura. Os computadores nunca deixam de proteger. Uma ação de atualização da licença na API de administração aplica uma compra na hora."
         }
       ]
     },

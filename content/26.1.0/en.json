@@ -1,6 +1,6 @@
 {
   "title": "Nexwall Endpoint 26.1.0",
-  "summary": "First stable release: protection activity and checker, pause and pilot, log collection, uninstall protection, a macOS pilot, one agent address for hosted Controllers. Read the known issues and limits before you deploy.",
+  "summary": "First stable release: protection activity and checker, pause and pilot, log collection, uninstall protection, a macOS pilot, one agent address for hosted Controllers and seat licensing. Read the known issues and limits before you deploy.",
   "overview": "Nexwall Endpoint detects and contains threats on Windows and Linux computers and enforces your policy. It is not an antivirus replacement. A macOS agent is included as a pilot that has not been tested on a Mac. Read the known issues and limits before you deploy.",
   "at_a_glance": [
     {
@@ -103,6 +103,11 @@
           "tag": "new",
           "title": "Documentation and certification",
           "body": "An Installation Guide and a Support Manual in English, Spanish and Portuguese, a support video library, and the Nexwall Endpoint Support (NES) certification for the people who support customers."
+        },
+        {
+          "tag": "new",
+          "title": "Seat licensing",
+          "body": "Endpoint is licensed by seats, one per enrolled computer. A new customer has a 30-day trial with 10 seats. Packs of 50, 250 and 1000 computers are bought in the partner portal at the firewall prices, for 6 or 12 months; customers with 15 computers or fewer buy the 50 pack for a year. At the limit plus 10% no more computers enrol, and after the term and a 30-day grace period policies and response actions become read-only. Computers never stop protecting. A licence refresh action in the administration API applies a purchase at once."
         }
       ]
     },

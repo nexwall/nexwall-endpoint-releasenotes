@@ -1,6 +1,6 @@
 {
   "title": "Nexwall Endpoint 26.1.0",
-  "summary": "Primera versión estable: actividad de protección y comprobador, pausa y piloto, recogida de registros, protección contra la desinstalación, un piloto para macOS, una sola dirección para los agentes de los Controller alojados. Lea los problemas conocidos y los límites antes de implantarlo.",
+  "summary": "Primera versión estable: actividad de protección y comprobador, pausa y piloto, recogida de registros, protección contra la desinstalación, un piloto para macOS, una sola dirección para los agentes de los Controller alojados y licencias por puestos. Lea los problemas conocidos y los límites antes de implantarlo.",
   "overview": "Nexwall Endpoint detecta y contiene amenazas en equipos Windows y Linux y aplica su política. No sustituye a un antivirus. Se incluye un agente para macOS como piloto que no se ha probado en un Mac. Lea los problemas conocidos y los límites antes de implantarlo.",
   "at_a_glance": [
     {
@@ -103,6 +103,11 @@
           "tag": "new",
           "title": "Documentación y certificación",
           "body": "Una Guía de instalación y un Manual de soporte en inglés, español y portugués, una videoteca de soporte y la certificación Nexwall Endpoint Support (NES) para quienes dan soporte a clientes."
+        },
+        {
+          "tag": "new",
+          "title": "Licencias por puestos",
+          "body": "Endpoint se licencia por puestos, uno por equipo enrolado. Un cliente nuevo tiene una prueba de 30 días con 10 puestos. Los paquetes de 50, 250 y 1000 equipos se compran en el portal de socios a los precios de los firewalls, por 6 o 12 meses; los clientes con 15 equipos o menos compran el paquete de 50 por un año. En el límite más un 10% ya no se enrolan más equipos, y tras el plazo y 30 días de gracia las políticas y las acciones de respuesta pasan a solo lectura. Los equipos nunca dejan de proteger. Una acción de actualización de la licencia en la API de administración aplica una compra de inmediato."
         }
       ]
     },
