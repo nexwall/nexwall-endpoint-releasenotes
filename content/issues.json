@@ -21,7 +21,7 @@
    "id": "NXE-2001",
    "type": "known",
    "introduced": "0.1.0-dev1",
-   "fixed": null,
+   "fixed": "26.1.0",
    "area": "enrolment",
    "title": {
     "en": "Development CA is kept in memory",
@@ -43,7 +43,7 @@
    "id": "NXE-2002",
    "type": "known",
    "introduced": "0.1.0-dev1",
-   "fixed": null,
+   "fixed": "26.1.0",
    "area": "ingest",
    "title": {
     "en": "Events are not stored",
@@ -131,7 +131,7 @@
    "id": "NXE-2012",
    "type": "known",
    "introduced": "0.1.0-rc1",
-   "fixed": null,
+   "fixed": "26.1.0",
    "area": "platform",
    "title": {
     "en": "Web category blocking needs DNS events, available on Windows only",
@@ -153,7 +153,7 @@
    "id": "NXE-2013",
    "type": "known",
    "introduced": "0.1.0-rc1",
-   "fixed": null,
+   "fixed": "26.1.0",
    "area": "platform",
    "title": {
     "en": "Application control only detects",
@@ -191,6 +191,50 @@
     "en": "Use a webhook route until the relay is configured.",
     "es": "Use una ruta webhook hasta configurar el relay.",
     "pt-BR": "Use uma rota webhook até o relay ser configurado."
+   }
+  },
+  {
+   "id": "NXE-2015",
+   "type": "known",
+   "introduced": "26.1.0",
+   "fixed": null,
+   "area": "platform",
+   "title": {
+    "en": "Web protection by name does not see encrypted DNS",
+    "es": "La protección web por nombre no ve el DNS cifrado",
+    "pt-BR": "A proteção web por nome não enxerga DNS criptografado"
+   },
+   "body": {
+    "en": "Web protection by name is a DNS filter on the computer. A browser that uses its own encrypted DNS (DoH or DoT) is not filtered, and a program that connects to a fixed address without a lookup is not filtered.",
+    "es": "La protección web por nombre es un filtro DNS en el equipo. Un navegador que usa su propio DNS cifrado (DoH o DoT) no se filtra, y un programa que se conecta a una dirección fija sin consulta no se filtra.",
+    "pt-BR": "A proteção web por nome é um filtro DNS no computador. Um navegador que usa o próprio DNS criptografado (DoH ou DoT) não é filtrado, e um programa que se conecta a um endereço fixo sem consulta não é filtrado."
+   },
+   "workaround": {
+    "en": "Turn off encrypted DNS in managed browsers.",
+    "es": "Desactive el DNS cifrado en los navegadores administrados.",
+    "pt-BR": "Desative o DNS criptografado nos navegadores gerenciados."
+   }
+  },
+  {
+   "id": "NXE-2016",
+   "type": "known",
+   "introduced": "26.1.0",
+   "fixed": null,
+   "area": "platform",
+   "title": {
+    "en": "Application blocking is by program name",
+    "es": "El bloqueo de aplicaciones es por nombre de programa",
+    "pt-BR": "O bloqueio de aplicativos é por nome de programa"
+   },
+   "body": {
+    "en": "A renamed copy of a blocked program starts. File content is not used to decide what to block.",
+    "es": "Una copia renombrada de un programa bloqueado sí arranca. El contenido del archivo no se usa para decidir qué bloquear.",
+    "pt-BR": "Uma cópia renomeada de um programa bloqueado é iniciada. O conteúdo do arquivo não é usado para decidir o que bloquear."
+   },
+   "workaround": {
+    "en": "On Linux, use an allow-list of paths or hashes where a renamed copy matters.",
+    "es": "En Linux, use una lista de permitidos por rutas o hashes cuando importe una copia renombrada.",
+    "pt-BR": "No Linux, use uma lista de permissões por caminhos ou hashes quando uma cópia renomeada importar."
    }
   }
  ]

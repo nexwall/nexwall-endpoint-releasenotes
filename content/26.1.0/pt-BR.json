@@ -13,7 +13,7 @@
     },
     {
       "label": "Sistemas testados",
-      "value": "Windows 10 22H2 e Debian 12 no laboratório; macOS é um piloto, não testado em um Mac"
+      "value": "Windows 10 22H2 (versões candidatas) e Debian 12 no laboratório; pacotes do Rocky Linux 9 em contêineres; macOS é um piloto, não testado em um Mac"
     },
     {
       "label": "Cobertura de vulnerabilidades",
@@ -37,7 +37,7 @@
         {
           "tag": "new",
           "title": "Atividade de proteção e verificador",
-          "body": "A página do computador mostra o que cada proteção fez e por quê, e um verificador informa o que aconteceria com um site ou programa. O agente mantém um registro local de decisões e oferece o nx-agent doctor e um modo de diagnóstico com tempo limitado."
+          "body": "A página do computador mostra o que cada proteção fez e por quê, e um verificador informa o que aconteceria com um site ou programa. O agente mantém um registro local de decisões e oferece o nx-agent doctor e um modo de diagnóstico com tempo limitado que pode ser iniciado pelo console."
         },
         {
           "tag": "new",
@@ -47,7 +47,7 @@
         {
           "tag": "new",
           "title": "Política pelo usuário conectado",
-          "body": "As políticas atribuídas a usuários valem enquanto eles estão conectados e são removidas na saída. Com várias pessoas conectadas, vale a configuração mais restritiva."
+          "body": "As políticas atribuídas a usuários valem enquanto eles estão conectados e são removidas na saída. Com várias pessoas conectadas, vale a configuração mais restritiva. Comprovado em laboratório no Linux; ainda não comprovado no Windows. Não disponível no macOS."
         },
         {
           "tag": "new",
@@ -112,6 +112,26 @@
       "intro": "",
       "items": [
         {
+          "tag": "improved",
+          "title": "O que ainda não foi comprovado",
+          "body": "No Windows, as funções novas desta versão não foram comprovadas em um computador Windows no laboratório: códigos de motivo e modo de diagnóstico, recuperação de certificado, pausa, piloto e exceções, coleta de logs, proxy, ícone de status, entrada no menu Iniciar e IDs do Log de Eventos, proteção contra desinstalação, política por usuário, o filtro web após uma reinicialização e a atualização a partir de uma versão candidata. No Linux, não foi comprovada em um computador a permissão de um único programa, nem a detecção de ameaças com um sensor Falco real em um computador completo. Teste essas funções em poucos computadores antes de uma implantação ampla."
+        },
+        {
+          "tag": "fixed",
+          "title": "A fila de eventos não enche mais",
+          "body": "Nas versões candidatas, os eventos continuavam na fila do Controller depois de processados. Quando a fila atingia o limite (1 GiB, salvo se alterado), o Controller respondia 503 a cada novo evento e os computadores guardavam os eventos até haver espaço. Agora o Controller remove os eventos já processados pela indexação e pelos alertas quando a fila passa da metade da capacidade."
+        },
+        {
+          "tag": "fixed",
+          "title": "Linux: a falta de um sensor não fica mais escondida",
+          "body": "O pacote de sensores (nexwall-agent-sensors) agora é oferecido na página Instaladores. Nas versões candidatas, um computador Linux sem ele mostrava a detecção de ameaças e o monitoramento do controle de aplicativos como ativos, embora não enviasse eventos de processos nem de rede. Agora os dois aparecem como não conformes, com o motivo. Instale o pacote em todos os computadores Linux. O mesmo vale quando o sensor Falco não consegue rodar (precisa de Linux 5.8 ou mais novo com BTF): a detecção de ameaças vem do Falco, então aparece como não conforme mesmo que o outro sensor funcione."
+        },
+        {
+          "tag": "fixed",
+          "title": "Linux: a proteção web em modo monitor agora informa",
+          "body": "Nas versões candidatas, o modo monitor no Linux não informava nada, embora a configuração aparecesse como aplicada. Quando há um domínio ou uma categoria na lista, as consultas DNS passam agora pelo filtro local do agente, que as registra e entrega as respostas sem alteração. A mudança de monitor para aplicar também aparece na hora."
+        },
+        {
           "tag": "fixed",
           "title": "Linux: o controle de aplicativos podia travar o computador",
           "body": "No modo de bloqueio, uma versão candidata podia impedir que qualquer programa iniciasse. O bloqueio agora roda em um processo separado. Atualize os computadores com versão candidata antes de colocar o controle de aplicativos em bloqueio."
@@ -148,8 +168,23 @@
         },
         {
           "tag": "improved",
+          "title": "Versão do agente no console",
+          "body": "A página do computador mostra a versão do agente, e o instalador do Windows adiciona a pasta do agente ao PATH do sistema."
+        },
+        {
+          "tag": "improved",
+          "title": "Acesso e validação mais rigorosos",
+          "body": "Somente administradores podem listar e baixar os logs coletados. A recuperação de certificado aceita apenas o certificado mais recente do computador, e uma pausa ou exceção com data futura é ignorada."
+        },
+        {
+          "tag": "improved",
           "title": "Instaladores do Windows e SmartScreen",
-          "body": "O instalador do Windows desta versão não é assinado com um certificado de validação estendida. O Windows SmartScreen pode avisar que o editor é desconhecido. Baixe o instalador somente pelo console do seu Controller, compare o SHA-256 com o valor mostrado ali e então escolha Mais informações e Executar assim mesmo. Ferramentas de implantação gerenciada podem distribuir o arquivo verificado."
+          "body": "O instalador do Windows desta versão não é assinado digitalmente. O Windows SmartScreen pode avisar que o editor é desconhecido. Baixe o instalador somente pelo console do seu Controller, compare o SHA-256 com o valor mostrado ali e então escolha Mais informações e Executar assim mesmo. Ferramentas de implantação gerenciada podem distribuir o arquivo verificado."
+        },
+        {
+          "tag": "improved",
+          "title": "Linux (rpm): reinstalar depois de desinstalar",
+          "body": "Ao desinstalar o pacote do agente no RHEL ou no Rocky Linux, o gerenciador de pacotes guarda a configuração como /etc/nexwall/agent.conf.rpmsave. Para o agente iniciar depois da reinstalação, informe novamente o endereço do Controller (NEXWALL_URL no comando de instalação) ou restaure esse arquivo. O computador mantém a identidade."
         },
         {
           "tag": "improved",
@@ -222,10 +257,16 @@
   "requirements": [
     "Windows 10 x64 ou um computador Linux x86-64 baseado em Debian ou RPM para o agente.",
     "Um Controller: hospedado pelo seu parceiro, ou um servidor com o guia de instalação.",
-    "Os computadores alcançam o Controller em TCP 9443 (hospedado) ou 8443 (servidor próprio)."
+    "Os computadores alcançam o Controller em TCP 9443 (hospedado) ou 8443 (servidor próprio).",
+    "O macOS é um piloto: o agente não foi testado em um Mac."
   ],
   "upgrade": [
-    "Não há atualização a partir da prévia de desenvolvimento: cadastre os computadores novamente."
+    "Não há atualização a partir da prévia de desenvolvimento: cadastre os computadores novamente.",
+    "Atualize primeiro o Controller: descompacte a versão nova e execute o install.sh de novo. Ele faz um backup antes de mudar qualquer coisa.",
+    "Somente se você criou as próprias contas do NATS: permita que o indexador publique em $JS.API.STREAM.PURGE.NX_EVENTS. Sem essa permissão os eventos processados não são removidos e a fila pode encher novamente.",
+    "Depois atualize os computadores com a atualização assinada do agente ou com o pacote novo. A configuração de cada computador é mantida.",
+    "Atualize os agentes de versões candidatas antes de colocar o controle de aplicativos em bloqueio no Linux.",
+    "Antes de reverter um Controller, remova exceções, pausas e pilotos."
   ],
   "open_source": "A lista de componentes de código aberto, versões e licenças e o software bill of materials são publicados com a versão. Cada build executa uma verificação de licenças."
 }

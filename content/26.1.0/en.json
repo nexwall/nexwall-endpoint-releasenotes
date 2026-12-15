@@ -13,7 +13,7 @@
     },
     {
       "label": "Endpoint systems tested",
-      "value": "Windows 10 22H2 and Debian 12 in the lab; macOS is a pilot, not tested on a Mac"
+      "value": "Windows 10 22H2 (release candidates) and Debian 12 in the lab; Rocky Linux 9 packages in containers; macOS is a pilot, not tested on a Mac"
     },
     {
       "label": "Vulnerability coverage",
@@ -37,7 +37,7 @@
         {
           "tag": "new",
           "title": "Protection activity and checker",
-          "body": "The computer's page shows what each protection did and why, and a checker tells you what would happen to a site or program. The agent keeps a local decision log and offers nx-agent doctor and a time-limited diagnostic mode."
+          "body": "The computer's page shows what each protection did and why, and a checker tells you what would happen to a site or program. The agent keeps a local decision log and offers nx-agent doctor and a time-limited diagnostic mode that you can start from the console."
         },
         {
           "tag": "new",
@@ -47,7 +47,7 @@
         {
           "tag": "new",
           "title": "Policy for the signed-in user",
-          "body": "Policies assigned to users apply while they are signed in and are removed at sign-out. When several people are signed in, the strictest setting wins."
+          "body": "Policies assigned to users apply while they are signed in and are removed at sign-out. When several people are signed in, the strictest setting wins. Proven in the lab on Linux; not yet proven on Windows. Not available on macOS."
         },
         {
           "tag": "new",
@@ -112,6 +112,26 @@
       "intro": "",
       "items": [
         {
+          "tag": "improved",
+          "title": "What is not proven yet",
+          "body": "On Windows, the functions that are new in this release have not been proven on a Windows computer in the lab: reason codes and diagnostic mode, certificate recovery, pause, pilot and exceptions, log collection, proxy, status icon, Start menu entry and Event Log ids, uninstall protection, per-user policy, the web filter after a restart, and the upgrade from a release candidate. On Linux, allowing a single program has not been proven on a computer, and threat detection has not been proven with a real Falco sensor on a full computer. Try these on a few computers before a wide rollout."
+        },
+        {
+          "tag": "fixed",
+          "title": "The event queue no longer fills up",
+          "body": "In release candidates, events stayed in the Controller's queue after they had been processed. When the queue reached its limit (1 GiB unless you changed it), the Controller answered 503 to every new event and the computers kept their events until there was room. The Controller now removes events that both indexing and alerting have processed, once the queue is more than half full."
+        },
+        {
+          "tag": "fixed",
+          "title": "Linux: a missing sensor is no longer hidden",
+          "body": "The sensors package (nexwall-agent-sensors) is now offered on the Installers page. In release candidates, a Linux computer without it showed threat detection and application control monitoring as in place although it sent no process or network events. Both now show as not compliant with the reason. Install the package on every Linux computer. The same applies when the Falco sensor cannot run (it needs Linux 5.8 or newer with BTF): threat detection comes from Falco, so it shows as not compliant even if the other sensor works."
+        },
+        {
+          "tag": "fixed",
+          "title": "Linux: web protection in monitor mode now reports",
+          "body": "In release candidates, monitor mode on Linux reported nothing although the setting was shown as in place. When a domain or a category is listed, DNS questions now pass through the agent's local filter, which records them and passes the answers on unchanged. A switch from monitor to enforce also shows up at once."
+        },
+        {
           "tag": "fixed",
           "title": "Linux: application control could freeze the computer",
           "body": "In enforce mode a release candidate could stop every program from starting. Blocking now runs in a separate process. Update computers that run a release candidate before you set application control to enforce."
@@ -148,8 +168,23 @@
         },
         {
           "tag": "improved",
+          "title": "Agent version in the console",
+          "body": "The computer's page shows the agent version, and the Windows installer adds the agent folder to the system PATH."
+        },
+        {
+          "tag": "improved",
+          "title": "Tighter access and validation",
+          "body": "Only administrators can list and download collected logs. Certificate recovery accepts only the latest certificate of a computer, and a pause or exception dated in the future is ignored."
+        },
+        {
+          "tag": "improved",
           "title": "Windows installers and SmartScreen",
-          "body": "The Windows installer of this release is not signed with an Extended Validation certificate. Windows SmartScreen may warn that the publisher is unknown. Download the installer only from your Controller console, compare its SHA-256 with the value shown there, and then choose More info and Run anyway. Managed deployment tools can distribute the verified file."
+          "body": "The Windows installer of this release is not code-signed. Windows SmartScreen may warn that the publisher is unknown. Download the installer only from your Controller console, compare its SHA-256 with the value shown there, and then choose More info and Run anyway. Managed deployment tools can distribute the verified file."
+        },
+        {
+          "tag": "improved",
+          "title": "Linux (rpm): reinstalling after removal",
+          "body": "When you remove the agent package on RHEL or Rocky Linux, the package manager keeps your settings as /etc/nexwall/agent.conf.rpmsave. Before the agent can start after a reinstall, set the Controller address again (NEXWALL_URL in the install command) or restore that file. The computer keeps its identity."
         },
         {
           "tag": "improved",
@@ -222,10 +257,16 @@
   "requirements": [
     "Windows 10 x64 or a Debian-based or RPM-based Linux x86-64 computer for the agent.",
     "A Controller: hosted by your partner, or one server running the install guide.",
-    "Computers reach the Controller on TCP 9443 (hosted) or 8443 (own server)."
+    "Computers reach the Controller on TCP 9443 (hosted) or 8443 (own server).",
+    "macOS is a pilot: the agent has not been tested on a Mac."
   ],
   "upgrade": [
-    "There is no upgrade from the development preview: enrol the computers again."
+    "There is no upgrade from the development preview: enrol the computers again.",
+    "Upgrade the Controller first: unpack the new release and run install.sh again. It takes a backup before it changes anything.",
+    "Only if you created your own NATS accounts: allow the indexer to publish to $JS.API.STREAM.PURGE.NX_EVENTS. Without this permission processed events are not removed and the queue can fill up again.",
+    "Then update the computers with the signed agent update or the new package. The configuration of each computer is kept.",
+    "Update agents of release candidates before you set application control to enforce on Linux.",
+    "Before you roll a Controller back, remove exceptions, pauses and pilots."
   ],
   "open_source": "The list of open-source components, versions and licences and the software bill of materials are published with the release. Every build runs a licence check."
 }

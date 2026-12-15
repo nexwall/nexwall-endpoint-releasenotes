@@ -65,9 +65,12 @@ def issues_for_version(issues, releases, ver, kind):
         if kind == 'fixed' and it['version'] == ver:
             out.append(it)
         if kind == 'known':
+            # A version that is not in releases.json yet (the next release being prepared) is ignored.
+            if it['introduced'] not in order:
+                continue
             since = order[it['introduced']]
             fixed = it.get('fixed')
-            if order[ver] <= since and (fixed is None or order[ver] > order[fixed]):
+            if order[ver] <= since and (fixed not in order or order[ver] > order[fixed]):
                 out.append(it)
     return out
 
@@ -318,8 +321,11 @@ def build_resolved_page(lang, ui, releases):
 def build_known_page(lang, ui, releases):
     rows = []
     known = [i for i in ISSUES['issues'] if i['type'] == 'known']
+    released = {r['version'] for r in releases}
     for it in known:
-        status = ui['status_open'] if not it.get('fixed') else '%s %s' % (ui['status_fixed_in'], it['fixed'])
+        if it['introduced'] not in released:
+            continue
+        status = ui['status_open'] if it.get('fixed') not in released else '%s %s' % (ui['status_fixed_in'], it['fixed'])
         wa = esc(it['workaround'].get(lang, '')) or '&ndash;'
         rows.append('<tr data-version="%s"><td><code class="code">%s</code></td><td>%s</td><td>%s</td><td><b>%s</b><br>%s</td><td>%s</td><td>%s</td></tr>' % (
             esc(it['introduced']), esc(it['id']), esc(it['introduced']), esc(area_name(ISSUES['areas'], lang, it['area'])), esc(it['title'][lang]),
